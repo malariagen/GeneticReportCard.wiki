@@ -23,6 +23,7 @@ In the species tools, targets are used somewhat differently: for each target (wh
 Clone the GeneticReportCard repository. This contains two projects:
 * `AnalysisCommon` contains library that are shared by multiple projects (and which will probably be packaged separately eventually).
 * `SequencingReadsAnalysis` contains the sources for the reads analysis tools (grc and species)
+
 Ensure that Java JRE 1.8 or higher is installed; test using
 
     java –version
