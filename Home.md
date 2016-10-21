@@ -82,9 +82,9 @@ Invoking the genotyping tool for multiple samples:
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
 * **CONFIG_FILE** This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “GRC Configuration”
 * **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed. Each record contains three fields:
-* SAMPLE_NAME	The identifier of the sample, e.g. “PA0001-C”
-* BAM_FILE 		The path of the BAM file for the sample
-* CHR_MAP_NAME	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “Chromosome Maps”
+* **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
+* **BAM_FILE** 		The path of the BAM file for the sample
+* **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “Chromosome Maps”
 * **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequence used for alignment. 
 * **CHR_MAP_FILE** 	The path to a file specifying the chromosome name maps available. See section “Chromosome Maps”. 
 * **OUT_DIR**		The path to the folder where the output files will be written to.  
@@ -94,20 +94,20 @@ The genotyping tools output two tab-separated text files for each sample into th
 
 **`<SAMPLE_NAME>.alleles.tab`** contains one line (record) for each allele genotyped at each target. If at a given target multiple alleles are observed, the file will contain multiple records for the target, one per allele. Each record has the following fields:
 
-* Num		A sequential record number (can be ignored)
-* Sample	The identifier of the sample, e.g. “PA0001-C”
-* Locus		The name of the target’s locus, as specified in the configuration file
-* Target 	The name of the target, as specified in the configuration file
-* Allele	Allele (nucleotide sequence) found
-* Amino		Amino acid translation of allele
-* Count		Number of supporting reads for this allele
+* **Num**	A sequential record number (can be ignored)
+* **Sample**	The identifier of the sample, e.g. “PA0001-C”
+* **Locus**	The name of the target’s locus, as specified in the configuration file
+* **Target** 	The name of the target, as specified in the configuration file
+* **Allele**	Allele (nucleotide sequence) found
+* **Amino**	Amino acid translation of allele
+* **Count**	Number of supporting reads for this allele
 
 **`<SAMPLE_NAME>.locusCoverage.tab`** contains one line (record) for each locus, detailing the coverage (number of reads used in the analysis). Each record has the following fields:
 
-* Num		A sequential record number (can be ignored)
-* Sample	The identifier of the sample, e.g. “PA0001-C”
-* Locus		The name of the target’s locus, as specified in the configuration file
-* Aligned	The number of reads that were aligned by anchor matching
-* Misaligned	The number of reads where an anchor was matched, but a high number of point differences (currently >10) was found between the read sequence and the consensus sequence of the aligned reads. These reads are discarded from further analysis. A high proportion of misaligned reads may indicate the presence of indels or repeat polymorphisms at the locus
+* **Num**	A sequential record number (can be ignored)
+* **Sample**	The identifier of the sample, e.g. “PA0001-C”
+* **Locus**	The name of the target’s locus, as specified in the configuration file
+* **Aligned**	The number of reads that were aligned by anchor matching
+* **Misaligned**	The number of reads where an anchor was matched, but a high number of point differences (currently >10) was found between the read sequence and the consensus sequence of the aligned reads. These reads are discarded from further analysis. A high proportion of misaligned reads may indicate the presence of indels or repeat polymorphisms at the locus
 
 
