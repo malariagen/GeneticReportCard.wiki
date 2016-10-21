@@ -36,6 +36,7 @@ The Ant task should build both projects.
 
 # Running the tools
 Running the tools requires Java JRE 1.8 or higher (see above). The tools use several third-party libraries, which are stored in the `/lib` folders of each project. These must be added to the Java class path, as must the `/bin` folders of both projects. The following is a set of commands that sets the classpath:
+
     GRCC =/path/to/clone/of/GeneticReportCard/AnalysisCommon
     GRCA =/path/to/clone/of/GeneticReportCard/SequencingReadsAnalysis
     CLASSPATH=$GRCA/bin:$GRCC/bin:\
@@ -49,14 +50,18 @@ Running the tools requires Java JRE 1.8 or higher (see above). The tools use sev
     $GRCA/lib/xz-1.5.jar
 
 You need to ensure that the Java tools can allocate sufficient memory. Unfortunately I have not been able to do rigorous testing, and memory usage seems to be largely determined by the Broad BAM processing libraries. An allocation of 2GB seems to work; set this with 
+
     java -Xms512m -Xmx2000m <class> <params...> 
 
 # Genetic Report Card genotyping
 ## Single Sample Genotyping Tool
+
 Invoking the genotyping tool for a single sample:
+
      java -Xms512m -Xmx2000m 'org.cggh.bam.grc.GrcAnalysis$SingleSample' \
          <CONFIG_FILE> <SAMPLE_NAME> <BAM_FILE> <CHR_MAP_NAME> \
          <REF_FASTA_FILE> <CHR_MAP_FILE> <OUT_DIR>
+
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
 * **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “GRC Configuration”
 * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
@@ -67,7 +72,9 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **OUT_DIR**		The path to the folder where the output files will be written to.  
 
 ## Multiple Samples Genotyping Tool
+
 Invoking the genotyping tool for multiple samples:
+
     java -Xms512m -Xmx2000m 'org.cggh.bam.grc.GrcAnalysis$MultiSample' \
          <CONFIG_FILE> <SAMPLE_LIST_FILE> \
          <REF_FASTA_FILE> <CHR_MAP_FILE> <OUT_DIR>
