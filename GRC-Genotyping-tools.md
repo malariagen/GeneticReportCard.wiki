@@ -6,7 +6,7 @@ Invoking the genotyping tool for a single sample:
          <REF_FASTA_FILE> <CHR_MAP_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
-* **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “GRC Configuration”
+* **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC configuration file](#grc-configuration-file)”
 * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
 * **BAM_FILE** 		The path of the BAM file for the sample
 * **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “[Chromosome Maps](Chromosome-Maps)”
@@ -22,7 +22,7 @@ Invoking the genotyping tool for multiple samples:
          <REF_FASTA_FILE> <CHR_MAP_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
-* **CONFIG_FILE** This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “GRC Configuration”
+* **CONFIG_FILE** This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC configuration file](#grc-configuration-file)”
 * **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed. Each record contains three fields:
   * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
   * **BAM_FILE** 		The path of the BAM file for the sample
@@ -62,7 +62,7 @@ Invoking the result aggregation tool:
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
 * **REF_FASTA_FILE** 	
-* **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “GRC Configuration”
+* **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC configuration file](#grc-configuration-file)”
 * **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed (note, only the first column is used here) . Each record contains three fields:
   * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
   * **BAM_FILE** 		The path of the BAM file for the sample
