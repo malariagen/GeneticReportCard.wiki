@@ -22,3 +22,5 @@ To obviate this problem, we name a chromosome naming scheme for each BAM file. W
 |PFC10_API_IRAB	| -         |
 
 The names "default" and "Broad" can then be used as parameters to indicate the naming scheme to be used when reading the BAM file, e.g. in the sample/BAM list file.
+
+**NOTE: This is not an ideal solution, but it was the simplest way of moving forward for a large set of samples. We will review the strategy in future. **
