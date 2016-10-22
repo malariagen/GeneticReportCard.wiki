@@ -116,8 +116,8 @@ The genotype aggregation tool outputs several tab-separated text files in output
 #GRC Configuration File
 The configuration file for the GRC genotyping tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
 * **`grc.loci`**	A comma-separated list of locus names that will be used in the analysis
-* **`grc.locus.<LOCUS_NAME>.region`**	The span of the locus, over which mapped reads will be analyzed, in the form '<chr>:<startPos>-<endPos>' (must be specified for each locus)
-* **`grc.locus.<LOCUS_NAME>.targets`**	A comma-separated list of targets to be genotyped. Each target is specified in the format '<targetName>@<targetStartPos>-<targetEndPos>'
+* **`grc.locus.<LOCUS_NAME>.region`**	The span of the locus, over which mapped reads will be analyzed, in the form `<chr>:<startPos>-<endPos>` (must be specified for each locus)
+* **`grc.locus.<LOCUS_NAME>.targets`**	A comma-separated list of targets to be genotyped. Each target is specified in the format `<targetName>@<targetStartPos>-<targetEndPos>`
 * **`grc.locus.<LOCUS_NAME>.anchors`**	A comma-separated list of the anchors (regex) that will be used to match the reads. Each anchor is specified in the format `<anchorStartPos>@<regex>`
 
 The following is an example of a configuration file that will genotype the core (72-76) haplotype of pfcrt, and the arps10-127 mutation. Note that the arps10 anchors will match alternative alleles at some positions (“`[CA]`” will match either C or A), and skip testing some position (“.” is a wildcard)
