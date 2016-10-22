@@ -91,7 +91,7 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **OUT_DIR**		The path to the folder where the output files will be written to.  
 
 ## Genotyping Tools Outputs
-The genotyping tools output two tab-separated text files for each sample into the output folder:
+The genotyping tools output two tab-separated text files for each sample. These files are placed in an output folder `<OUT_DIR>/<SUB>`  where `<SUB>` is a string consisting of the first 4 letters of the sample name. For example, file `PA0001-C.alleles.tab` will be written to folder `<OUT_DIR>/PA00`. This simple file hashing scheme, which is particularly suited for the MalariaGEN naming scheme, prevents thousands of files accumulating in a single folder, which may cause indexing problems especially on Linux.
 
 * **`<SAMPLE_NAME>.alleles.tab`** contains one line (record) for each allele genotyped at each target. If at a given target multiple alleles are observed, the file will contain multiple records for the target, one per allele. Each record has the following fields:
   * **Num**	A sequential record number (can be ignored)
@@ -132,10 +132,7 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **OUT_DIR**		The path to the folder where the output files will be written to.  
 
 ## Aggregation Tool Outputs
-The aggregation tool outputs several tab-separated text files in output folder `<OUT_DIR>`
-
-
-* **`<SAMPLE_NAME>.alleles.tab`** 
+The aggregation tool outputs several tab-separated text files in output folder `<OUT_DIR>`:
 
 * **`AllCallsBySample.tab`**	This is the main output file, which summarizes the genotype calls for each sample. Each line (record) shows the genotypes for a sample, with the following fields:
   * **Num**		A sequential record number (can be ignored)
