@@ -9,9 +9,9 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “GRC Configuration”
 * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
 * **BAM_FILE** 		The path of the BAM file for the sample
-* **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “Chromosome Maps”
+* **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “[Chromosome Maps](Chromosome-Maps)”
 * **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequence used for alignment. 
-* **CHR_MAP_FILE** 	The path to a file specifying the chromosome name maps available. See section “Chromosome Maps”. 
+* **CHR_MAP_FILE** 	The path to a file specifying the chromosome name maps available. See section “[Chromosome Maps](Chromosome-Maps)”. 
 * **OUT_DIR**		The path to the folder where the output files will be written to.  
 
 # Multiple Samples Genotyping Tool
@@ -26,10 +26,10 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed. Each record contains three fields:
   * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
   * **BAM_FILE** 		The path of the BAM file for the sample
-  * **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “Chromosome Maps”
+  * **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “[Chromosome Maps](Chromosome-Maps)”
 
 * **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequence used for alignment. 
-* **CHR_MAP_FILE** 	The path to a file specifying the chromosome name maps available. See section “Chromosome Maps”. 
+* **CHR_MAP_FILE** 	The path to a file specifying the chromosome name maps available. See section “[Chromosome Maps](Chromosome-Maps)”. 
 * **OUT_DIR**		The path to the folder where the output files will be written to.  
 
 # Genotyping Tools Outputs
@@ -66,9 +66,9 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed (note, only the first column is used here) . Each record contains three fields:
   * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
   * **BAM_FILE** 		The path of the BAM file for the sample
-  * **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “Chromosome Maps”
+  * **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “[Chromosome Maps](Chromosome-Maps)”
 * **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequence used for alignment. 
-* **CHR_MAP_FILE** 	The path to a file specifying the chromosome name maps available. See section “Chromosome Maps”. 
+* **CHR_MAP_FILE** 	The path to a file specifying the chromosome name maps available. See section “[Chromosome Maps](Chromosome-Maps)”. 
 * **OUT_DIR**		The path to the folder where the output files will be written to.  
 
 # Genotype Aggregation Tool Outputs
