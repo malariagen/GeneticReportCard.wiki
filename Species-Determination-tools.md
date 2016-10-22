@@ -33,7 +33,27 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **OUT_DIR**		The path to the folder where the output files will be written to.  
 
 # Species Tools Outputs
-<TBD>
+The species tools output two tab-separated text files for each sample. These files are placed in an output folder `<OUT_DIR>/<SUB>`  where `<SUB>` is a string consisting of the first 4 letters of the sample name. For example, file `PA0001-C.alleles.tab` will be written to folder `<OUT_DIR>/PA00`. This simple file hashing scheme, which is particularly suited for the MalariaGEN naming scheme, prevents thousands of files accumulating in a single folder, which may cause indexing problems especially on Linux.
+
+* **`<SAMPLE_NAME>.speciesAlleles.tab`** contains one line (record) for each distinct class allele at each target. Each record has the following fields:
+  * **Num**	A sequential record number (can be ignored)
+  * **Sample**	The identifier of the sample, e.g. “PA0001-C”
+  * **Locus**	The name of the target’s locus, as specified in the configuration file
+  * **Target** 	The name of the target, as specified in the configuration file
+  * **Allele**	The name of the target allele (a class or set of classes)
+  * **Count**	The number of supporting reads for this allele
+  * **Species**	The species inferred as a result
+
+* **`<SAMPLE_NAME>.unlistedAlleles.tab`** contains one line (record) for each allele identified at each locus that was NOT one of the listed class alleles. This file can be informative for discovering new alleles that should be added to the configuration because they are present in numerous samples. Each record has the following fields:
+  * **Num**	A sequential record number (can be ignored)
+  * **Sample**	The identifier of the sample, e.g. “PA0001-C”
+  * **Locus**	The name of the target’s locus, as specified in the configuration file
+  * **Target** 	The name of the target, as specified in the configuration file
+  * **Allele**	The nucleotide sequence of the target allele (result of concatenation, if this is specified in the configuration file)
+  * **Count**	The number of supporting reads for this allele in this sample
+  * **Proportion**	The proportion of reads for this allele in this sample
+  * **Closest**	The class whose target allele is the closest to the reported unlisted allele (i.e. it has fewest sequence differences)
+  * **Diff**	The number of sequence differences between the unlisted allele and the closest class allele
 
 # Species Aggregation Tool
 The **Species Aggregation Tool** uses the files produced by the Species Tool and aggregates them, producing sampleset-wide outputs.
