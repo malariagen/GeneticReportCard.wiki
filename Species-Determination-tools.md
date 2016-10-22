@@ -35,7 +35,7 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 # Species Tools Outputs
 <TBD>
 
-# SpeciesAggregation Tool
+# Species Aggregation Tool
 The **Species Aggregation Tool** uses the files produced by the Species Tool and aggregates them, producing sampleset-wide outputs.
 
 Invoking the Species aggregation tool:
@@ -55,5 +55,5 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **CHR_MAP_FILE** 	The path to a file specifying the chromosome name maps available. See section “Chromosome Maps”. 
 * **OUT_DIR**		The path to the folder where the output files will be written to.  
 
-# Genotype Aggregation Tool Outputs
+# Species Aggregation Tool Outputs
 <TBD>
