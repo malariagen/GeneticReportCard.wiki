@@ -138,19 +138,25 @@ The aggregation tool outputs several tab-separated text files in output folder `
   * **Num**		A sequential record number (can be ignored)
   * **Sample**		The identifier of the sample, e.g. “PA0001-C”
   * One column per target, containing the genotype. Each column has a header showing the target name, following by the 3D7 allele in square bracket. The value for each sample is the amino acid sequence of the allele; in heterozygous samples, a comma-separated list of all the alleles found is given.
+
 * **`AllCallsNrefBySample.tab`**	Contains the same data as `AllCallsBySample.tab`, except that the reference allele is replaced by a dot (‘.’). As a result, this file is somewhat more informative at a glance if one wants to inspect the presence of non-reference alleles 
+
 * **`AlleleSampleCount.final.<LOCUS>_<TARGET>.tab`**	There is one of these files produced per target. It shows the counts of reads supporting each allele observed at this target, in each sample, with the following fields:
   * **Num**		A sequential record number (can be ignored)
   * **Sample**		The identifier of the sample, e.g. “PA0001-C”
   * One column per allele observed at this target in the sample set, containing the number of reads supporting the allele’s presence in the sample. The column header is the nucleotide sequence of the allele, followed by the amino acid sequence in square brackets.
+
 * **`AlleleSampleCount.beforeMinAlt.<LOCUS>_<TARGET>.tab`**	This file is equivalent to the `AlleleSampleCount.final.<LOCUS>_<TARGET>.tab`  file, but shows the alleles before they were filtered. It may be useful if trying to track anomalies.
+
 * **`AlleleStats.final.<LOCUS>_<TARGET>.tab`**	There is one of these files produced per target. It shows some statistics for each of the observed alleles at this target in the sampleset. Each record represents an allele, with the following fields:
   * **Num**		A sequential record number (can be ignored) 
   * **Allele**		The allele, represented as the nucleotide sequence of the allele, followed by the amino acid sequence in square brackets.
   * **SampleCount**	The count of samples in which the allele was observed
   * **MaxReads**	The highest read count seen for this allele in any one sample
   * **MaxReadFraction**	The highest fraction of total reads seen for this allele in any one sample
+
 * **`AlleleStats.beforeMinAlt.<LOCUS>_<TARGET>.tab`**	This file is equivalent to the `AlleleStats.final.<LOCUS>_<TARGET>.tab`  file, but shows the statistics before the alleles were filtered. It may be useful if trying to track anomalies.
+
 * **`CallsBySample. final.<LOCUS>_<TARGET>.tab`**	There is one of these files produced per target. It shows details of how each sample was called- essentially, a more detailed form of `AllCallsBySample.tab`. Each record represents a sample, with the following fields:
   * **Num**		A sequential record number (can be ignored)
   * **Sample**		The identifier of the sample, e.g. “PA0001-C” 
@@ -159,6 +165,7 @@ The aggregation tool outputs several tab-separated text files in output folder `
   * **AlleleReads**	A comma-separated list of the amino acid alleles; each allele is followed by a semicolon, and the count of reads supporting the allele
   * **NtAlleles**	A comma-separated list of the nucleotide alleles
   * **NtAlleleReads**	A comma-separated list of the nucleotide alleles; each allele is followed by a semicolon, and the count of reads supporting the allele
+
 * **`LocusCoverage.<LOCUS>.tab`**	There is one of these files per locus. It shows counts of the reads that were used in the analysis of that locus. Each record represents a sample, with the following fields:
   * **Num**		A sequential record number (can be ignored)
   * **Sample**		The identifier of the sample, e.g. “PA0001-C” 
