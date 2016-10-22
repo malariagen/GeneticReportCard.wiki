@@ -56,7 +56,7 @@ The species tools output two tab-separated text files for each sample. These fil
   * **Diff**	The number of sequence differences between the unlisted allele and the closest class allele
 
 # Species Aggregation Tool
-The **Species Aggregation Tool** uses the files produced by the Species Tool and aggregates them, producing sampleset-wide outputs.
+The **Species Aggregation Tool** uses the files produced by the Species Tool and aggregates them, producing sampleset-wide outputs. The tool also scans the results for multiple targets, and determines whether there is consensus in assigning a species class to the sample.
 
 Invoking the Species aggregation tool:
 
@@ -76,8 +76,32 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **OUT_DIR**		The path to the folder where the output files will be written to.  
 
 # Species Aggregation Tool Outputs
+The species aggregation tool outputs several tab-separated text files in output folder `<OUT_DIR>`
 
-TBD
+* **`AllSamples-AllTargets.species.tab`**	This is the main output file, which summarizes the species calls for all samples. Each line (record) shows the results for a sample, with the following fields:
+  * **Num**	A sequential record number (can be ignored)
+  * **Sample**	The identifier of the sample, e.g. “PA0001-C”
+  * **Species**	The species assigned to the sample. If multiple species are found, the class labels are reported as a comma-separated list. If a class label is followed by an asterisk, this means that that class is assigned with evidence but not consensus; i.e. there are some targets where the relevant allele was not observed.
+  * One column per target, showing the species class labels assigned at that location. If multiple species are found, the class labels are reported as a comma-separated list. At come loci, a given allele is assigned to multiple classes (e.g. to _P. vivax_ and _P. knowlesi_); tin this case, the labels are separated by a vertical bar.
+
+* **`AllSamples-<LOCUS>_<TARGET>.speciesAlleles.tab`**	There is one of these files produced per target. It shows the counts of reads supporting each class, as observed in each sample at this target. Each record represents one sample, with the following fields:
+  * **Num**	A sequential record number (can be ignored)
+  * **Sample**	The identifier of the sample, e.g. “PA0001-C”
+  * One column per class, containing the number of reads supporting the class in the sample.
+  * **Species**	The species assigned to the sample. If multiple species are found, the class labels are reported as a comma-separated list. If a class label is followed by an asterisk, this means that that class is assigned with evidence but not consensus; i.e. there are some targets where the relevant allele was not observed.
+
+* **`AllSamples-<LOCUS>_<TARGET>.unlistedAlleles.tab`**	There is one of these files produced per target. It shows the counts of reads supporting each unlisted allele, as observed in each sample at this target. Each record represents one allele in one sample. This is essentially a concatenation of rows from all the `<SAMPLE_NAME>.unlistedAlleles.tab` files. 
+
+* **`AllSamples-UnlistedAllelesStats.tab`**	This file summarizes all unlisted alleles found, and can be useful to identify major species markers that are not included in the configuration file. It contains on record per allele at a given target, with the following fields: 
+  * **Num**	A sequential record number (can be ignored)
+  * **Locus**	The name of the target’s locus, as specified in the configuration file
+  * **Target** 	The name of the target, as specified in the configuration file
+  * **Allele**	The nucleotide sequence of the target allele (result of concatenation, if this is specified in the configuration file)
+  * **SampleCount**	The number of samples in which reads with this allele were found
+  * **MaxReadProp**	The highest proportion of reads containing this allele in any sample 
+  * **MaxReadCount**	The highest number of reads containing this allele in any sample 
+  * **Closest**	The class whose target allele is the closest to the reported unlisted allele (i.e. it has fewest sequence differences)
+  * **Diff**	The number of sequence differences between the unlisted allele and the closest class allele
 
 #Species configuration file
 
