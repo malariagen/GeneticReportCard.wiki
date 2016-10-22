@@ -62,11 +62,17 @@ TBD
 #Species configuration file
 
 The configuration file for the species determination tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
+
 * **`species.classes`**	A comma-separated list of class names (species) that will be used in the analysis
+
 * **`species.loci`**	A comma-separated list of locus names that will be used in the analysis
+
 * **`species.locus.<LOCUS_NAME>.region`**	The span of the locus, over which mapped reads will be analyzed, in the form `<chr>:<startPos>-<endPos>` (must be specified for each locus)
+
 * **`species.locus.<LOCUS_NAME>.anchors`**	A comma-separated list of the anchors (regex) that will be used to match the reads. Each anchor is specified in the format `<anchorStartPos>@<regex>`
+
 * **`species.locus.<LOCUS_NAME>.targets`**	A comma-separated list of the targets where genotyped alleles will be matched to the alleles of the classes. Each target is specified in the format `<targetName>@<spans>`, where `<spans>` is a sequence of one or more nucleotide position intervals which are concatenated to form the target allele; they are specified as `<span1StartPos>-<span1EndPos>&<span2StartPos>-<span2EndPos>&...`
+
 * **`species.locus.<LOCUS_NAME>.target.<CLASS_NAME>.alleles`**	A comma-separated list of alleles that are matched exactly at the target to assign one or more classes, in the format `<classList>@<alleles>`, where `<classList>` is one or more class (species) names separated by vertical bar characters, and `<alleles>` is one or more alleles (produced by concatenation of target spans) separated by vertical bar character.
 
 The following is an example of a configuration file that will inspect two region of the mitochondrion to assign up to 6 species to the sample:
