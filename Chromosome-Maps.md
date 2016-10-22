@@ -1,0 +1,21 @@
+It can happen that a BAM file is the result of an alignment using identical reference sequences, but different chromosome name (this is the case, for example, of the samples from Broad that are included in Pf3K, which ise a different name for the MITO sequence). To obviate this problem, we name a chromosome naming scheme for each BAM file. There is a master chromosome naming scheme table that maps chromosome names in the default reference (Sanger V3) against names used in specific schemes, as in:
+
+|default	|Broad      |
+|---------------|-----------|
+|Pf3D7_01_v3	|Pf3D7_01_v3|
+|Pf3D7_02_v3	|Pf3D7_02_v3|
+|Pf3D7_03_v3	|Pf3D7_03_v3|
+|Pf3D7_04_v3	|Pf3D7_04_v3|
+|Pf3D7_05_v3	|Pf3D7_05_v3|
+|Pf3D7_06_v3	|Pf3D7_06_v3|
+|Pf3D7_07_v3	|Pf3D7_07_v3|
+|Pf3D7_08_v3	|Pf3D7_08_v3|
+|Pf3D7_09_v3	|Pf3D7_09_v3|
+|Pf3D7_10_v3	|Pf3D7_10_v3|
+|Pf3D7_11_v3	|Pf3D7_11_v3|
+|Pf3D7_12_v3	|Pf3D7_12_v3|
+|Pf3D7_13_v3	|Pf3D7_13_v3|
+|Pf3D7_14_v3	|Pf3D7_14_v3|
+|M76611	        |Pf_M76611  |
+|PFC10_API_IRAB	| -         |
+
