@@ -112,3 +112,23 @@ The genotype aggregation tool outputs several tab-separated text files in output
   * **Locus**		The name of the target’s locus, as specified in the configuration file
   * **Aligned**		The number of reads that were aligned by anchor matching
   * **Misaligned**	The number of reads where an anchor was matched, but a high number of point differences (currently >10) was found between the read sequence and the consensus sequence of the aligned reads. 
+
+#GRC Configuration File
+The configuration file for the GRC genotyping tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
+* **`grc.loci`**	A comma-separated list of locus names that will be used in the analysis
+* **`grc.locus.<LOCUS_NAME>.region`**	The span of the locus, over which mapped reads will be analyzed, in the form '<chr>:<startPos>-<endPos>' (must be specified for each locus)
+* **`grc.locus.<LOCUS_NAME>.targets`**	A comma-separated list of targets to be genotyped. Each target is specified in the format '<targetName>@<targetStartPos>-<targetEndPos>'
+* **`grc.locus.<LOCUS_NAME>.anchors`**	A comma-separated list of the anchors (regex) that will be used to match the reads. Each anchor is specified in the format `<anchorStartPos>@<regex>`
+
+The following is an example of a configuration file that will genotype the core (72-76) haplotype of pfcrt, and the arps10-127 mutation. Note that the arps10 anchors will match alternative alleles at some positions (“`[CA]`” will match either C or A), and skip testing some position (“.” is a wildcard)
+
+    grc.loci=crt_core,arps10
+    # CRT
+    grc.locus.crt_core.region=Pf3D7_07_v3:403500-403800
+    grc.locus.crt_core.targets=crt_72-76@403612-403626
+    grc.locus.crt_core.anchors=403593@TATTATTTATTTAAGTGTA,403627@ATTTTTGCTAAAAGAAC
+    # ARPS10
+    grc.locus.arps10.region=Pf3D7_14_v3:2480900-2481200
+    grc.locus.arps10.targets=arps10_127@2481070-2481072
+    grc.locus.arps10.anchors=2481045@ATTTAC[CA]TTTTTGCGATCTCCCCAT...[GC],2481079@GACAGT[AC]G[AG]GA[GA]CAATTCGAAATAAAAC 
+
