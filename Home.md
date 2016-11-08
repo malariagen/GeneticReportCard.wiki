@@ -56,4 +56,4 @@ You need to ensure that the Java tools can allocate sufficient memory. Unfortuna
 # Running the tools
 The GRC genotyping tools and Species determination tools are run separately. Please refer to the documentation at their respective pages:
 * [GRC genotyping tools](GRC-Genotyping-tools)
-* [SampleClassification tools](Species-Determination-tools)
+* [Sample Classification tools](Species-Determination-tools)
