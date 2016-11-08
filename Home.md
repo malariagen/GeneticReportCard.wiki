@@ -1,11 +1,11 @@
 # Documentation for the _GeneticReportCard_ programs.
 
 # Introduction
-This project contains a set of programs that are used to inspect BAM files and derive genotypes relevant to the Genetic Report Cards (GRC). The tools have been initially developed for the analysis of aligned _P. falciparum_ Illumina paired short reads files, but will be extended to other organisms in the future. Most of the organism-specific parameters are encoded in configuration files for flexibility.
+This project contains a set of programs that are used to inspect BAM files and derive genotypes relevant to the Genetic Report Cards (GRC). The tools have been initially developed for the analysis of aligned _P. falciparum_ Illumina paired short reads files, but will be extended to other organisms in the future. Most of the organism-specific and locus-specific parameters are encoded in configuration files for flexibility.
 
 There are two main set of tools at present:
 * The **GRC tools** produce genotypes for the drug-resistance loci that are included in the GRC. These genotypes are (currently) expressed in terms of amino acid alleles
-* The **species tools** search for reads likely to originate from species other than P. falciparum, to determine the presence of co-infecting strains in the samples
+* The **Sample Classification tools** search for reads that can be used to classify a sample, for example to identify the presence in the samples of co-infecting strains of species other than P. falciparum by identifying reads with alleles only found in those species.
 
 Both tools take as primary input BAM files from alignments against the V3 P. falciparum 3D7 reference genome. At a future stage, the choice of reference genome will be configurable.
 The tools can be invoked either on an individual sample, or on a set of samples. **Genotyping tools** are provided to produce one file per sample containing the genotyping data. There is also an **aggregation tool** that merges all results, producing a genotype file for a whole sample set.
@@ -17,7 +17,7 @@ For each locus we specify one or more **anchors**, i.e. nucleotide sequence patt
 
 If genotypes are to be produced at some position in the locus (this is the case for the GRC tools, but not for the species tools which simply match alleles), then one or more **targets** must be specified for the locus. A target is specified as a names interval of nucleotide positions, currently assumed to be codons (hence the target length must be a multiple of 3). The tools will establish the codon(s) at the target location for all reads aligned against the anchor(s) in order to determine the genotype for the sample.
 
-In the species tools, targets are used somewhat differently: for each target (which need not contain an exact number of codons), a set of alleles is associated with a **class** (in this case, the name of a species) which is assigned to the reads. In other words, here the targets are used for exact sequence matching against a known set of alleles.
+In the sample classification tools, targets are used somewhat differently: for each target (which need not contain an exact number of codons), a set of alleles is associated with a **class** (in this case, the name of a species) which is assigned to the reads. In other words, here the targets are used for exact sequence matching against a known set of alleles.
 
 # Building the tools
 Clone the GeneticReportCard repository. This contains two projects:
@@ -56,4 +56,4 @@ You need to ensure that the Java tools can allocate sufficient memory. Unfortuna
 # Running the tools
 The GRC genotyping tools and Species determination tools are run separately. Please refer to the documentation at their respective pages:
 * [GRC genotyping tools](GRC-Genotyping-tools)
-* [Species determination tools](Species-Determination-tools)
+* [SampleClassification tools](Species-Determination-tools)
