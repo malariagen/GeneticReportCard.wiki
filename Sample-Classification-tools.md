@@ -35,7 +35,7 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 # Sample Classification Tools Outputs
 The Sample Classification tools output two tab-separated text files for each sample. These files are placed in an output folder `<OUT_DIR>/<SUB>`  where `<SUB>` is a string consisting of the first 4 letters of the sample name. For example, file `PA0001-C.alleles.tab` will be written to folder `<OUT_DIR>/PA00`. This simple file hashing scheme, which is particularly suited for the MalariaGEN naming scheme, prevents thousands of files accumulating in a single folder, which may cause indexing problems especially on Linux.
 
-* **`<SAMPLE_NAME>.speciesAlleles.tab`** contains one line (record) for each distinct class allele at each target. Each record has the following fields:
+* **`<SAMPLE_NAME>.classAlleles.tab`** contains one line (record) for each distinct class allele at each target. Each record has the following fields:
   * **Num**	A sequential record number (can be ignored)
   * **Sample**	The identifier of the sample, e.g. “PA0001-C”
   * **Locus**	The name of the target’s locus, as specified in the configuration file
@@ -78,13 +78,13 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 # Sample Classification Aggregation Tool Outputs
 The Sample Classification Aggregation tool outputs several tab-separated text files in output folder `<OUT_DIR>`
 
-* **`AllSamples-AllTargets.species.tab`**	This is the main output file, which summarizes the species calls for all samples. Each line (record) shows the results for a sample, with the following fields:
+* **`AllSamples-AllTargets.classes.tab`**	This is the main output file, which summarizes the class calls for all samples. Each line (record) shows the results for a sample, with the following fields:
   * **Num**	A sequential record number (can be ignored)
   * **Sample**	The identifier of the sample, e.g. “PA0001-C”
   * **SampleClass**	The class assigned to the sample. If evidence is found for multiple classes, the class labels are reported as a comma-separated list. If a class label is followed by an asterisk, this means that that class is assigned with evidence but not consensus; i.e. there are some targets where the relevant allele was not observed.
   * One column per target, showing the class labels assigned at that locus. If evidence is found for multiple classes, the class labels are reported as a comma-separated list. At some loci, a given allele is assigned to multiple classes (e.g. to _P. vivax_ and _P. knowlesi_); in this case, the labels are separated by a vertical bar.
 
-* **`AllSamples-<LOCUS>_<TARGET>.speciesAlleles.tab`**	There is one of these files produced per target. It shows the counts of reads supporting each class, as observed in each sample at this target. Each record represents one sample, with the following fields:
+* **`AllSamples-<LOCUS>_<TARGET>.classAlleles.tab`**	There is one of these files produced per target. It shows the counts of reads supporting each class, as observed in each sample at this target. Each record represents one sample, with the following fields:
   * **Num**	A sequential record number (can be ignored)
   * **Sample**	The identifier of the sample, e.g. “PA0001-C”
   * One column per class, containing the number of reads supporting the class in the sample.
