@@ -15,14 +15,14 @@ The tools share a common model for how they determine their results. The process
 
 For each locus we specify one or more **anchors**, i.e. nucleotide sequence patterns that must be matched in each read to be used for genotyping. An anchor is specified as a regular expression (**regex**), and the position of the first nucleotide in the expression. The tools will attempt to match the anchor regex in both reads that are mapped to the locus, and also unmapped reads. If an anchor is matched, the read will be aligned at the anchor’s starting position for further processing. No gaps are introduced in this alignment step.
 
-If genotypes are to be produced at some position in the locus (this is the case for the GRC tools, but not for the species tools which simply match alleles), then one or more **targets** must be specified for the locus. A target is specified as a names interval of nucleotide positions, currently assumed to be codons (hence the target length must be a multiple of 3). The tools will establish the codon(s) at the target location for all reads aligned against the anchor(s) in order to determine the genotype for the sample.
+If genotypes are to be produced at some position in the locus (this is the case for the GRC tools, but not for the sample classification tools which simply match alleles), then one or more **targets** must be specified for the locus. A target is specified as a names interval of nucleotide positions, currently assumed to be codons (hence the target length must be a multiple of 3). The tools will establish the codon(s) at the target location for all reads aligned against the anchor(s) in order to determine the genotype for the sample.
 
-In the sample classification tools, targets are used somewhat differently: for each target (which need not contain an exact number of codons), a set of alleles is associated with a **class** (in this case, the name of a species) which is assigned to the reads. In other words, here the targets are used for exact sequence matching against a known set of alleles.
+In the sample classification tools, targets are used somewhat differently: for each target (which need not contain an exact number of codons), a set of alleles is associated with a **class** (e.g. the name of a species) which is assigned to the reads. In other words, here the targets are used for exact sequence matching against a known set of alleles.
 
 # Building the tools
 Clone the GeneticReportCard repository. This contains two projects:
 * `AnalysisCommon` contains library that are shared by multiple projects (and which will probably be packaged separately eventually).
-* `SequencingReadsAnalysis` contains the sources for the reads analysis tools (grc and species)
+* `SequencingReadsAnalysis` contains the sources for the reads analysis tools (grc and sample classification)
 
 Ensure that Java JRE 1.8 or higher is installed; test using
 
@@ -54,6 +54,6 @@ You need to ensure that the Java tools can allocate sufficient memory. Unfortuna
     java -Xms512m -Xmx2000m <class> <params...> 
 
 # Running the tools
-The GRC genotyping tools and Species determination tools are run separately. Please refer to the documentation at their respective pages:
+The GRC tools and Sample Classification tools are run separately. Please refer to the documentation at their respective pages:
 * [GRC genotyping tools](GRC-Genotyping-tools)
 * [Sample Classification tools](Species-Determination-tools)
