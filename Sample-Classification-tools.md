@@ -1,4 +1,4 @@
-# Single Sample Species Tool
+# Single Sample Classification Tool
 Invoking the Species tool for a single sample:
 
      java -Xms512m -Xmx2000m 'org.cggh.bam.species.SpeciesAnalysis$SingleSample' \
