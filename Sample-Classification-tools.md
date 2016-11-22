@@ -115,7 +115,7 @@ The configuration file for the Sample Classification tools is a file in Java .pr
 
 * **`sampleClass.locus.<LOCUS_NAME>.region`**	The span of the locus, over which mapped reads will be analyzed, in the form `<chr>:<startPos>-<endPos>` (must be specified for each locus)
 
-* **`sampleClass.locus.<LOCUS_NAME>.analyzeUnmappedReads`**	If set to **'true'** the unmapped reads in the BAM will be searched for anchor sequences and remapped. Default (when property is missing) is **'false'**. This has a performance impact, so it should only be set to true at loci thought to be problematic for alignments.
+* **`sampleClass.locus.<LOCUS_NAME>.analyzeUnmappedReads`**	If set to **'true'** the unmapped reads in the BAM will be searched for anchor sequences and remapped. Default (when property is missing) is **'false'**. This has a performance impact, so it should only be set to **'true'** at loci thought to be problematic for alignments.
 * **`sampleClass.locus.<LOCUS_NAME>.anchors`**	A comma-separated list of the anchors (regex) that will be used to match the reads. Each anchor is specified in the format `<anchorStartPos>@<regex>`
 
 * **`sampleClass.locus.<LOCUS_NAME>.targets`**	A comma-separated list of the targets where genotyped alleles will be matched to the alleles of the classes. Each target is specified in the format `<targetName>@<spans>`, where `<spans>` is a sequence of one or more nucleotide position intervals which are concatenated to form the target allele; they are specified as `<span1StartPos>-<span1EndPos>&<span2StartPos>-<span2EndPos>&...`
