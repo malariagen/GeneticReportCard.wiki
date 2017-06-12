@@ -3,11 +3,14 @@
 # Introduction
 This project contains a set of programs that are used to inspect BAM files and derive genotypes relevant to the Genetic Report Cards (GRC). The tools have been initially developed for the analysis of aligned _P. falciparum_ Illumina paired short reads files, but will be extended to other organisms in the future. Most of the organism-specific and locus-specific parameters are encoded in configuration files for flexibility.
 
-There are two main set of tools at present:
+There are four sets of tools at present:
 * The **GRC tools** produce genotypes for the drug-resistance loci that are included in the GRC. These genotypes are (currently) expressed in terms of amino acid alleles
 * The **Sample Classification tools** search for reads that can be used to classify a sample, for example to identify the presence in the samples of co-infecting strains of species other than P. falciparum by identifying reads with alleles only found in those species.
+* The **Heteroallelic Genotyping tools** search across a coding region for any nonsynonymous mutation, classifying a sample as "wild type" unless it contains at least one such mutation. These genotypes are expressed in terms of amino acid alleles, and the tools handle heterozygous samples.
+* The **Barcoding tools** produce genetic barcodes based on the concatenation of nucleotide alleles genotyped 
+at multiple sites, specified as a list. These tools emulate the Sequenome genetic barcoding assays currently used by SpotMalaria.
 
-Both tools take as primary input BAM files from alignments against the V3 P. falciparum 3D7 reference genome. At a future stage, the choice of reference genome will be configurable.
+These tools take as primary input BAM files from alignments against the V3 _P. falciparum_ 3D7 reference genome. At a future stage, the choice of reference genome may be configurable.
 The tools can be invoked either on an individual sample, or on a set of samples. **Genotyping tools** are provided to produce one file per sample containing the genotyping data. There is also an **aggregation tool** that merges all results, producing a genotype file for a whole sample set.
 
 # Concepts
