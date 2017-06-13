@@ -71,7 +71,7 @@ The genotyping tools output two tab-separated text files for each sample. These 
   * **ReadCount**	The number of reads supporting the allele.
 
 # Genotype Aggregation Tool
-The **Genotype Aggregation Tool** uses the files produced by the Genotyping Tool and aggregates them, producing sampleset-wide outputs. The aggregation tool performs some statistics across the whole sample set, applying a filtering scheme similar to MinAlt: an allele is discarded if there is not a single sample in which the allele is homozygous, or in which it is supported by at least 10 reads. In addition, target alleles supported by singleton reads are disregarded.
+The **Genotype Aggregation Tool** uses the files produced by the Genotyping Tool and aggregates them, producing sampleset-wide outputs. 
 
 Invoking the result aggregation tool:
 
