@@ -113,7 +113,7 @@ The genotype aggregation tool outputs several tab-separated text files in output
   * **Aligned**		The number of reads that were aligned by anchor matching
   * **Misaligned**	The number of reads where an anchor was matched, but a high number of point differences (currently >10) was found between the read sequence and the consensus sequence of the aligned reads. 
 
-#GRC Configuration File
+# GRC Configuration File
 The configuration file for the GRC genotyping tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
 
 * **`grc.loci`**	A comma-separated list of locus names that will be used in the analysis
