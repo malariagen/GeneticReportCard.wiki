@@ -56,6 +56,16 @@ The genotyping tools output two tab-separated text files for each sample. These 
   * **MedianReadCount**	The median read count at codons across the locus
   * **MeanReadCount**	The mean read count at codons across the locus
 
+
+* **`<SAMPLE_NAME>.<LOCUS>.multipleMutants.tab`** contains one line (record) for each pair of mutated codons found within the same reads. The aim is to capture evidence of multiple nonsynonymous mutations in the same sample. If no such pairs are found, the file is not generated. The record has the following fields:
+  * **Num**	A sequential record number (can be ignored)
+  * **Sample**	The identifier of the sample, e.g. “PA0001-C”
+  * **Locus**	The name of the locus, as specified in the configuration file
+  * **Alleles**	The mutation(s) observed, as a comma-separated list. 
+  * **ReadCount**	The number of reads in which the pair is observed.
+
+
+
 * **`<SAMPLE_NAME>.locusCoverage.tab`** contains one line (record) for each locus, detailing the coverage (number of reads used in the analysis). Each record has the following fields:
   * **Num**	A sequential record number (can be ignored)
   * **Sample**	The identifier of the sample, e.g. “PA0001-C”
