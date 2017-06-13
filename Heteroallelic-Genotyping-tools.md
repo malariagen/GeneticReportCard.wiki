@@ -35,14 +35,16 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 # Genotyping Tools Outputs
 The genotyping tools output two tab-separated text files for each sample. These files are placed in an output folder `<OUT_DIR>/<SUB>`  where `<SUB>` is a string consisting of the first 4 letters of the sample name. For example, file `PA0001-C.alleles.tab` will be written to folder `<OUT_DIR>/PA00`. This simple file hashing scheme, which is particularly suited for the MalariaGEN naming scheme, prevents thousands of files accumulating in a single folder, which may cause indexing problems especially on Linux.
 
-* **`<SAMPLE_NAME>.alleles.tab`** contains one line (record) for each allele genotyped at each target. If at a given target multiple alleles are observed, the file will contain multiple records for the target, one per allele. Each record has the following fields:
+* **`<SAMPLE_NAME>.<LOCUS>.mutations.tab`** contains one line (record) for each codon within the locus in which a nonsynonymous mutation is found in this sample. If there are multiple mutations, the file will contain multiple records for the locus, one per mutation. Each record has the following fields:
   * **Num**	A sequential record number (can be ignored)
   * **Sample**	The identifier of the sample, e.g. “PA0001-C”
-  * **Locus**	The name of the target’s locus, as specified in the configuration file
-  * **Target** 	The name of the target, as specified in the configuration file
-  * **Allele**	Allele (nucleotide sequence) found
-  * **Amino**	Amino acid translation of allele
-  * **Count**	Number of supporting reads for this allele
+  * **Locus**	The name of the locus, as specified in the configuration file
+  * **Codon** 	The number of the codon where the mutation is found
+  * **Call**	The call for this mutation ("MU" is a homozygous mutant, "HE" a heterozygous one)
+  * **Mutation**	The mutation observed (e.g. C580Y represents a C -> Y mutation at codon 580)
+  * **TotalReadCount**	The read coverage of this codon
+  * **MutantReadCount**	The number of codon reads supporting the mutation call
+  * **MutantReadProp**	The proportion of codon reads supporting the mutation call
 
 * **`<SAMPLE_NAME>.locusCoverage.tab`** contains one line (record) for each locus, detailing the coverage (number of reads used in the analysis). Each record has the following fields:
   * **Num**	A sequential record number (can be ignored)
