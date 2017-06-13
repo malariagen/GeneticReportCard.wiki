@@ -103,7 +103,7 @@ The Sample Classification Aggregation tool outputs several tab-separated text fi
   * **Closest**	The class whose target allele is the closest to the reported unlisted allele (i.e. it has fewest sequence differences)
   * **Diff**	The number of sequence differences between the unlisted allele and the closest class allele
 
-#Sample Class configuration file
+# Sample Class configuration file
 
 The configuration file for the Sample Classification tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
 
