@@ -104,27 +104,17 @@ The genotype aggregation tool outputs several tab-separated text files in output
 # Heteroallelic Configuration File
 The configuration file for the Heteroallelic genotyping tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
 
-* **`grc.loci`**	A comma-separated list of locus names that will be used in the analysis
+* **`heteroallelic.loci`**	A comma-separated list of locus names that will be used in the analysis
 
-* **`grc.remapAllReads`**	If set to **'true'** all BAM-mapped reads will be remapped using the anchors (see below) instead of using the BAM-assigned position. Default (when property is missing) is **'false'**.
+* **`heteroallelic.locus.<LOCUS_NAME>.region`**	The span of the locus, over which mapped reads will be analyzed, in the form `<chr>:<startPos>-<endPos>` (must be specified for each locus). IMPORTANT: the locus must contain exactly a whole number of consecutive codons 
 
-* **`grc.locus.<LOCUS_NAME>.region`**	The span of the locus, over which mapped reads will be analyzed, in the form `<chr>:<startPos>-<endPos>` (must be specified for each locus)
+* **`heteroallelic.locus.<LOCUS_NAME>.reverse`**	A boolean, if TRUE indicates that the gene codes in the reverse strand  (must be specified for each locus)
 
-* **`grc.locus.<LOCUS_NAME>.analyzeUnmappedReads`**	If set to **'true'** the unmapped reads in the BAM will be searched for anchor sequences and remapped. Default (when property is missing) is **'false'**. This has a performance impact, so it should only be set to **'true'** at loci thought to be problematic for alignments.
+* **`heteroallelic.locus.<LOCUS_NAME>.startCodon`**	The number of the first codon in the locus
 
-* **`grc.locus.<LOCUS_NAME>.targets`**	A comma-separated list of targets to be genotyped. Each target is specified in the format `<targetName>@<targetStartPos>-<targetEndPos>`
+The following is an example of a configuration file that will genotype the BTB/POZ and propeller domains (codon 350 upwards) of the _pfkelch13_ gene. 
 
-* **`grc.locus.<LOCUS_NAME>.anchors`**	A comma-separated list of the anchors (regex) that will be used to match the reads. Each anchor is specified in the format `<anchorStartPos>@<regex>`
-
-The following is an example of a configuration file that will genotype the core (72-76) haplotype of pfcrt, and the arps10-127 mutation. Note that the arps10 anchors will match alternative alleles at some positions (“`[CA]`” will match either C or A), and skip testing some position (“.” is a wildcard)
-
-    grc.loci=crt_core,arps10
-    # CRT
-    grc.locus.crt_core.region=Pf3D7_07_v3:403500-403800
-    grc.locus.crt_core.targets=crt_72-76@403612-403626
-    grc.locus.crt_core.anchors=403593@TATTATTTATTTAAGTGTA,403627@ATTTTTGCTAAAAGAAC
-    # ARPS10
-    grc.locus.arps10.region=Pf3D7_14_v3:2480900-2481200
-    grc.locus.arps10.targets=arps10_127@2481070-2481072
-    grc.locus.arps10.anchors=2481045@ATTTAC[CA]TTTTTGCGATCTCCCCAT...[GC],2481079@GACAGT[AC]G[AG]GA[GA]CAATTCGAAATAAAAC 
-
+    heteroallelic.loci=K13_ArtR_Domains
+    heteroallelic.locus.K13_ArtR_Domains.region=Pf3D7_13_v3:1724820-1725950
+    heteroallelic.locus.K13_ArtR_Domains.startCodon=350
+    heteroallelic.locus.K13_ArtR_Domains.reverse=true
