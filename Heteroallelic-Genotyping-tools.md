@@ -46,6 +46,16 @@ The genotyping tools output two tab-separated text files for each sample. These 
   * **MutantReadCount**	The number of codon reads supporting the mutation call
   * **MutantReadProp**	The proportion of codon reads supporting the mutation call
 
+* **`<SAMPLE_NAME>.<LOCUS>.calls.tab`** contains one line (record) containing the composite call resulting from aggregating all mutation calls within the locus found in this sample. The record has the following fields:
+  * **Num**	A sequential record number (can be ignored)
+  * **Sample**	The identifier of the sample, e.g. “PA0001-C”
+  * **Locus**	The name of the locus, as specified in the configuration file
+  * **Call**	The call for this sample ("WT" is wild-type, "MU" is a homozygous mutant, "HE" a heterozygous mutant, and "MI" is a missing call)
+  * **Mutation**	The mutation(s) observed, as a comma-separated list. Het mutations are marked by an asterisk
+  * **MissingCodonCallsProp**	The proportion of codons within the locus where a call could not be made (coverage too low)
+  * **MedianReadCount**	The median read count at codons across the locus
+  * **MeanReadCount**	The mean read count at codons across the locus
+
 * **`<SAMPLE_NAME>.locusCoverage.tab`** contains one line (record) for each locus, detailing the coverage (number of reads used in the analysis). Each record has the following fields:
   * **Num**	A sequential record number (can be ignored)
   * **Sample**	The identifier of the sample, e.g. “PA0001-C”
