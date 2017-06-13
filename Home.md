@@ -14,7 +14,7 @@ These tools take as primary input BAM files from alignments against the V3 _P. f
 The tools can be invoked either on an individual sample, or on a set of samples. **Genotyping tools** are provided to produce one file per sample containing the genotyping data. There is also an **aggregation tool** that merges all results, producing a genotype file for a whole sample set.
 
 # Concepts
-The tools share a common model for how they determine their results. The process is controlled by a Task Configuration File, which specifies a set of **loci** where genotyping is to be performed. A locus is a region of the reference genome upon which reads covering the positions to be genotyped are likely to be mapped. Typically, for genotyping a single codon, we may specify a locus which contains all positions within +/- 200bp on either side.
+The tools mostly (except for Barcoding tools) share a common model for how they determine results. Each process is controlled by a Task Configuration File, which specifies a set of **loci** where genotyping is to be performed. A locus is a region of the reference genome upon which reads covering the positions to be genotyped are likely to be mapped. Typically, for genotyping a single codon, we may specify a locus which contains all positions within +/- 200bp on either side.
 
 For each locus we specify one or more **anchors**, i.e. nucleotide sequence patterns that must be matched in each read to be used for genotyping. An anchor is specified as a regular expression (**regex**), and the position of the first nucleotide in the expression. The tools will attempt to match the anchor regex in both reads that are mapped to the locus, and also unmapped reads. If an anchor is matched, the read will be aligned at the anchor’s starting position for further processing. No gaps are introduced in this alignment step.
 
@@ -60,3 +60,5 @@ You need to ensure that the Java tools can allocate sufficient memory. Unfortuna
 The GRC tools and Sample Classification tools are run separately. Please refer to the documentation at their respective pages:
 * [GRC genotyping tools](GRC-Genotyping-tools)
 * [Sample Classification tools](Sample-Classification-tools)
+* [Heteroallelic genotyping tools](Heteroallelic-Genotyping-tools)
+* [Barcoding tools](Barcoding-tools)
