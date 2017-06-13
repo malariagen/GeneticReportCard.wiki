@@ -101,13 +101,7 @@ The genotype aggregation tool outputs several tab-separated text files in output
 * **`AllSamples.<LOCUS>.messages.tab`**	This is an aggregation of the `<SAMPLE_NAME>.<LOCUS>.messages.tab` files (see above), with one line (record) per warning.
 
 
-
-
-
-
-
-
-#Heteroallelic Configuration File
+# Heteroallelic Configuration File
 The configuration file for the Heteroallelic genotyping tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
 
 * **`grc.loci`**	A comma-separated list of locus names that will be used in the analysis
