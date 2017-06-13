@@ -92,44 +92,20 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 # Genotype Aggregation Tool Outputs
 The genotype aggregation tool outputs several tab-separated text files in output folder `<OUT_DIR>`:
 
-* **`AllCallsBySample.tab`**	This is the main output file, which summarizes the genotype calls for each sample. Each line (record) shows the genotypes for a sample, with the following fields:
-  * **Num**		A sequential record number (can be ignored)
-  * **Sample**		The identifier of the sample, e.g. “PA0001-C”
-  * One column per target, containing the genotype. Each column has a header showing the target name, following by the 3D7 allele in square bracket. The value for each sample is the amino acid sequence of the allele; in heterozygous samples, a comma-separated list of all the alleles found is given.
+* **`AllSamples.<LOCUS>.calls.tab`**	This is the main output file, containing the genotype calls for each sample. It is an aggregation of the `<SAMPLE_NAME>.<LOCUS>.calls.tab` files (see above), with one line (record) per sample.
 
-* **`AllCallsNrefBySample.tab`**	Contains the same data as `AllCallsBySample.tab`, except that the reference allele is replaced by a dot (‘.’). As a result, this file is somewhat more informative at a glance if one wants to inspect the presence of non-reference alleles 
+* **`AllSamples.<LOCUS>.mutations.tab`**	This is is an aggregation of the `<SAMPLE_NAME>.<LOCUS>.mutations.tab` files (see above), with one line (record) per mutation in a sample.
 
-* **`AlleleSampleCount.final.<LOCUS>_<TARGET>.tab`**	There is one of these files produced per target. It shows the counts of reads supporting each allele observed at this target, in each sample, with the following fields:
-  * **Num**		A sequential record number (can be ignored)
-  * **Sample**		The identifier of the sample, e.g. “PA0001-C”
-  * One column per allele observed at this target in the sample set, containing the number of reads supporting the allele’s presence in the sample. The column header is the nucleotide sequence of the allele, followed by the amino acid sequence in square brackets.
+* **`AllSamples.<LOCUS>.multipleMutants.tab`**	This is an aggregation of the `<SAMPLE_NAME>.<LOCUS>.multipleMutants.tab` files (see above), with one line (record) per mutation pair in a sample.
 
-* **`AlleleSampleCount.beforeMinAlt.<LOCUS>_<TARGET>.tab`**	This file is equivalent to the `AlleleSampleCount.final.<LOCUS>_<TARGET>.tab`  file, but shows the alleles before they were filtered. It may be useful if trying to track anomalies.
+* **`AllSamples.<LOCUS>.messages.tab`**	This is an aggregation of the `<SAMPLE_NAME>.<LOCUS>.messages.tab` files (see above), with one line (record) per warning.
 
-* **`AlleleStats.final.<LOCUS>_<TARGET>.tab`**	There is one of these files produced per target. It shows some statistics for each of the observed alleles at this target in the sampleset. Each record represents an allele, with the following fields:
-  * **Num**		A sequential record number (can be ignored) 
-  * **Allele**		The allele, represented as the nucleotide sequence of the allele, followed by the amino acid sequence in square brackets.
-  * **SampleCount**	The count of samples in which the allele was observed
-  * **MaxReads**	The highest read count seen for this allele in any one sample
-  * **MaxReadFraction**	The highest fraction of total reads seen for this allele in any one sample
 
-* **`AlleleStats.beforeMinAlt.<LOCUS>_<TARGET>.tab`**	This file is equivalent to the `AlleleStats.final.<LOCUS>_<TARGET>.tab`  file, but shows the statistics before the alleles were filtered. It may be useful if trying to track anomalies.
 
-* **`CallsBySample. final.<LOCUS>_<TARGET>.tab`**	There is one of these files produced per target. It shows details of how each sample was called- essentially, a more detailed form of `AllCallsBySample.tab`. Each record represents a sample, with the following fields:
-  * **Num**		A sequential record number (can be ignored)
-  * **Sample**		The identifier of the sample, e.g. “PA0001-C” 
-  * **Call**		The sample call: WT (reference allele), MU (mutant allele), HE (heterozygous), MI (missing call)
-  * **Alleles**		A comma-separated list of the amino acid alleles
-  * **AlleleReads**	A comma-separated list of the amino acid alleles; each allele is followed by a semicolon, and the count of reads supporting the allele
-  * **NtAlleles**	A comma-separated list of the nucleotide alleles
-  * **NtAlleleReads**	A comma-separated list of the nucleotide alleles; each allele is followed by a semicolon, and the count of reads supporting the allele
 
-* **`LocusCoverage.<LOCUS>.tab`**	There is one of these files per locus. It shows counts of the reads that were used in the analysis of that locus. Each record represents a sample, with the following fields:
-  * **Num**		A sequential record number (can be ignored)
-  * **Sample**		The identifier of the sample, e.g. “PA0001-C” 
-  * **Locus**		The name of the target’s locus, as specified in the configuration file
-  * **Aligned**		The number of reads that were aligned by anchor matching
-  * **Misaligned**	The number of reads where an anchor was matched, but a high number of point differences (currently >10) was found between the read sequence and the consensus sequence of the aligned reads. 
+
+
+
 
 #Heteroallelic Configuration File
 The configuration file for the Heteroallelic genotyping tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
