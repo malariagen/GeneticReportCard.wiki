@@ -1,12 +1,12 @@
 # Single Heteroallelic Genotyping Tool
 Invoking the genotyping tool for a single sample:
 
-     java -Xms512m -Xmx2000m 'org.cggh.bam.grc.GrcAnalysis$SingleSample' \
+     java -Xms512m -Xmx2000m 'org.cggh.bam.heteroallelic.HeteroallelicAnalysis$SingleSample' \
          <CONFIG_FILE> <SAMPLE_NAME> <BAM_FILE> <CHR_MAP_NAME> \
          <REF_FASTA_FILE> <CHR_MAP_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
-* **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC configuration file](#grc-configuration-file)”
+* **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[Heteroallelic configuration file](#heteroallelic-configuration-file)”
 * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
 * **BAM_FILE** 		The path of the BAM file for the sample
 * **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “[Chromosome Maps](Chromosome-Maps)”
@@ -17,12 +17,12 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 # Multiple Heteroallelic Genotyping Tool
 Invoking the genotyping tool for multiple samples:
 
-    java -Xms512m -Xmx2000m 'org.cggh.bam.grc.GrcAnalysis$MultiSample' \
+    java -Xms512m -Xmx2000m 'org.cggh.bam.heteroallelic.HeteroallelicAnalysis$MultiSample' \
          <CONFIG_FILE> <SAMPLE_LIST_FILE> \
          <REF_FASTA_FILE> <CHR_MAP_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
-* **CONFIG_FILE** This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC configuration file](#grc-configuration-file)”
+* **CONFIG_FILE** This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[Heteroallelic configuration file](#heteroallelic-configuration-file)”
 * **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed. Each record contains three fields:
   * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
   * **BAM_FILE** 		The path of the BAM file for the sample
@@ -56,13 +56,12 @@ The **Genotype Aggregation Tool** uses the files produced by the Genotyping Tool
 
 Invoking the result aggregation tool:
 
-    java -Xms512m -Xmx2000m 'org.cggh.bam.grc.GrcAnalysis$MergeResults' \
+    java -Xms512m -Xmx2000m 'org.cggh.bam.heteroallelic.HeteroallelicAnalysis$MergeResults' \
          <CONFIG_FILE> <SAMPLE_LIST_FILE> \
          <REF_FASTA_FILE> <CHR_MAP_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
-* **REF_FASTA_FILE** 	
-* **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC configuration file](#grc-configuration-file)”
+* **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[Heteroallelic configuration file](#heteroallelic-configuration-file)”
 * **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed (note, only the first column is used here) . Each record contains three fields:
   * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
   * **BAM_FILE** 		The path of the BAM file for the sample
@@ -113,8 +112,8 @@ The genotype aggregation tool outputs several tab-separated text files in output
   * **Aligned**		The number of reads that were aligned by anchor matching
   * **Misaligned**	The number of reads where an anchor was matched, but a high number of point differences (currently >10) was found between the read sequence and the consensus sequence of the aligned reads. 
 
-#GRC Configuration File
-The configuration file for the GRC genotyping tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
+#Heteroallelic Configuration File
+The configuration file for the Heteroallelic genotyping tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
 
 * **`grc.loci`**	A comma-separated list of locus names that will be used in the analysis
 
