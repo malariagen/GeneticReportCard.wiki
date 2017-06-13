@@ -64,14 +64,11 @@ The genotyping tools output two tab-separated text files for each sample. These 
   * **Alleles**	The mutation(s) observed, as a comma-separated list. 
   * **ReadCount**	The number of reads in which the pair is observed.
 
-
-
-* **`<SAMPLE_NAME>.locusCoverage.tab`** contains one line (record) for each locus, detailing the coverage (number of reads used in the analysis). Each record has the following fields:
+* **`<SAMPLE_NAME>.<LOCUS>.messages.tab`** contains one line (record) for each warning message generated during the genotyping of the sample. Two warnings are currently output: NONREF_ALLELE_FROM_SINGLE_STRAND_IN_HET when a non-reference allele is disregarded because most reads supporting it are on a single strand; and MULTIALLELIC_CODON_WITHOUT_REF when no call is issued because multiple alleles are observed, without the reference. The record has the following fields:
   * **Num**	A sequential record number (can be ignored)
-  * **Sample**	The identifier of the sample, e.g. “PA0001-C”
-  * **Locus**	The name of the target’s locus, as specified in the configuration file
-  * **Aligned**	The number of reads that were aligned by anchor matching
-  * **Misaligned**	The number of reads where an anchor was matched, but a high number of point differences (currently >10) was found between the read sequence and the consensus sequence of the aligned reads. These reads are discarded from further analysis. A high proportion of misaligned reads may indicate the presence of indels or repeat polymorphisms at the locus
+  * **Message**	The warning message code
+  * **Allele**	The allele for which the warning is issued. 
+  * **ReadCount**	The number of reads supporting the allele.
 
 # Genotype Aggregation Tool
 The **Genotype Aggregation Tool** uses the files produced by the Genotyping Tool and aggregates them, producing sampleset-wide outputs. The aggregation tool performs some statistics across the whole sample set, applying a filtering scheme similar to MinAlt: an allele is discarded if there is not a single sample in which the allele is homozygous, or in which it is supported by at least 10 reads. In addition, target alleles supported by singleton reads are disregarded.
