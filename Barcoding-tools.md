@@ -68,6 +68,32 @@ The following script can be used as a task template for creating the VCF file.
 >     rm $SAMPLE_NAMEFILE
 >     rm $RAW_VCFFILE
 
+# Single Sample Barcoding Tool
+Invoking the barcoding tool for a single sample:
+
+     java -Xms512m -Xmx2000m 'org.cggh.bam.barcode.BarcodeFromVcfAnalysis$SingleSample' \
+         <SAMPLE_NAME> <OUT_DIR> <SNPLIST_FILE>
+
+Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
+* **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
+* **OUT_DIR**		The path to the folder where the input VCFs are read from, and where output files will be written to.  
+* **SNPLIST_FILE**	The path to the SNP file (see above)
+
+# Multiple Samples Barcoding Tool
+Invoking the barcoding tool for multiple samples:
+
+    java -Xms512m -Xmx2000m 'org.cggh.bam.barcode.BarcodeFromVcfAnalysis$MultiSample' \
+         <SAMPLE_LIST_FILE> <OUT_DIR> <SNPLIST_FILE>
+
+Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
+
+* **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed. For compatibility with other tools, this uses the common format, where each record contains three fields:
+  * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
+  * **BAM_FILE** 	Ignored
+  * **CHR_MAP_NAME**	Ignored
+* **OUT_DIR**		The path to the folder where the output files will be written to.
+* **SNPLIST_FILE**	The path to the SNP file (see above)
+
 
 
 
