@@ -109,3 +109,38 @@ The genotyping tools output tab-separated text files for each sample, placed in 
   * **Ref**	The number of reads supporting the reference allele
   * **Nref**	The number of reads supporting the non-reference allele
   * **Counts**	A human-readable string showing all read counts for all alleles
+
+# Barcoding Aggregation Tool
+The **Barcoding Aggregation Tool** uses the files produced by the Barcoding Tool and aggregates them, producing sampleset-wide outputs. Invoking the result aggregation tool:
+
+    java -Xms512m -Xmx2000m 'org.cggh.bam.barcode.BarcodeFromVcfAnalysis$MergeResults' \
+         <SAMPLE_LIST_FILE> <OUT_DIR> <SNPLIST_FILE>
+
+Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
+* **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed. For compatibility with other tools, this uses the common format, where each record contains three fields:
+  * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
+  * **BAM_FILE** 	Ignored
+  * **CHR_MAP_NAME**	Ignored
+* **OUT_DIR**		The path to the folder where the input VCFs are read from, and where output files will be written to.  
+* **SNPLIST_FILE**	The path to the SNP file (see above)
+
+
+# Genotype Aggregation Tool Outputs
+The genotype aggregation tool outputs several tab-separated text files in output folder `<OUT_DIR>`:
+
+* **`AllSamples.barcodes.tab`**	This is the main output file, which reports the barcodes and their stats for each sample. Each line (record) shows the barcode data for a sample, with the following fields:
+  * **Num**		A sequential record number (can be ignored)
+  * **Sample**		The identifier of the sample, e.g. “PA0001-C”
+  * **MissingCount**	The number of barcoding SNPs with missing genotypes
+  * **MissingProp**	The proportion of barcoding SNPs with missing genotypes
+  * **HetCount**	The number of barcoding SNPs with heterozygous genotypes
+  * **HetProp**		The proportion of _non-missing_ barcoding SNPs with heterozygous genotypes
+  * **MajorityBarcode**	A barcode constructed with majority alleles (no het calls); dash caharacters ('-') represent missing calls
+  * **MajorityMeanFreq**	The mean across the barcode of the majority allele frequency at heterozygous positions
+  * **Barcode**	The "official" barcode: X represent a missing call, N represents a heterozygous call
+
+* **`AllSamples.alleleCounts.tab`**	A table showing the read counts for each alleles found at each barcoding position. Each line (record) shows the data for a sample, with the following fields:
+  * **Num**		A sequential record number (can be ignored)
+  * **Sample**		The identifier of the sample, e.g. “PA0001-C”
+  * One column per barcoding SNP, in the order they occur in the barcode, containing a human-readable string showing all read counts for all alleles found in the sample at that position
+
