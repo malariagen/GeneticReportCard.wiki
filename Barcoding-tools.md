@@ -11,11 +11,11 @@ We need a list of SNPs that are concatenated to form the barcode. Indeed the lis
 
 * **`<SNPLIST_NAME>.tab`** - a tab-separated table of barcoding positions. This has one header line, then one line per barcoding position, in the desired barcode order. The table must have at least two columns, named "Chr" and "Pos", containing the chromosome ID and the position of the barcode variation within the chromosome, respectively. Any additional columns are ignored. The following is an example:
 
-    Num     Chr             Pos     Ref     Nonref
-    1       Pf3D7_02_v3     376222  A       G
-    2       Pf3D7_02_v3     470013  G       A
-    3       Pf3D7_03_v3     656861  T       G
-    [...]
+>     Num     Chr             Pos     Ref     Nonref
+>     1       Pf3D7_02_v3     376222  A       G
+>     2       Pf3D7_02_v3     470013  G       A
+>     3       Pf3D7_03_v3     656861  T       G
+>     [...]
 
 * **`<SNPLIST_NAME>.bed`** - a BED file of barcoding positions. This is needed by `samtools` and is encoded in the BED format: a space-separate table (no header line), one line per barcode variation, ordered by genomic position. Each line contains three fields: the chromosome ID, and the start and end positions of the barcode variation. For SNPs, the end position is the same as the position in the `<SNPLIST_NAME>.tab` file (see above), while the start position is one position earlier. [NOTE: as soon as I get round to it, I'll make a tool to generate the BED file from the SNP list automatically]. The following is an example of BED file, corresponding to the SNP list file shown above:
 
