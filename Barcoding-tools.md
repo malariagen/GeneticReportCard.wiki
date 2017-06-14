@@ -2,7 +2,7 @@
 
 The Barcoding tools are a little different from the other tools in that the do not access the BAM file directly, but rather they use VCFs which are created from BAM files from other tools. Hence the process is as follows:
 
-1. For each sample, we run `samtools mpileup` to create a VCF file containing the allele read depths at each SNP in a master list (the SNPs we want in the barcode)
+1. For each sample, we run `samtools mpileup` (from samtools v1.3) to create a VCF file containing the allele read depths at each SNP in a master list (the SNPs we want in the barcode)
 1. We then run the Barcoding tools to use the read counts in the VCFs to produce genotypes and then concatenate them in the desired order to form barcodes.
 
 # SNP List files
@@ -24,15 +24,10 @@ We need a list of SNPs that are concatenated to form the barcode. Indeed the lis
 >     Pf3D7_03_v3 656860 656861
 >     [...]
 
-
- 
-
-
 # VCF file generation
 
-We produce one VCF file per 
+We produce one VCF file per sample using samtools, but then the file is reheadered (to fix the sample name) using bcftools. The commands are as follows:  
 
-
-The samtools command is 
-
-/nfs/users/nfs_o/om1/samtools-1.3/samtools mpileup -I -R -C50 -d 1000 -f $REF_FASTA_FILE -l $BED_FILE -v -t AD,DP -o $RAW_VCFFILE $BAM_FILE
+>     samtools mpileup -I -R -C50 -d 1000 -f <REF_FASTA_FILE> -l <BED_FILE> -v -t AD,DP \
+>                      -o <RAW_VCFFILE> <BAM_FILE>
+>     bcftools reheader -s <SAMPLE_NAMEFILE> -o <FINAL_VCFFILE> <RAW_VCFFILE>
