@@ -19,10 +19,10 @@ We need a list of SNPs that are concatenated to form the barcode. Indeed the lis
 
 * **`<SNPLIST_NAME>.bed`** - a BED file of barcoding positions. This is needed by `samtools` and is encoded in the BED format: a space-separate table (no header line), one line per barcode variation, ordered by genomic position. Each line contains three fields: the chromosome ID, and the start and end positions of the barcode variation. For SNPs, the end position is the same as the position in the `<SNPLIST_NAME>.tab` file (see above), while the start position is one position earlier. [NOTE: as soon as I get round to it, I'll make a tool to generate the BED file from the SNP list automatically]. The following is an example of BED file, corresponding to the SNP list file shown above:
 
-    Pf3D7_02_v3 376221 376222
-    Pf3D7_02_v3 470012 470013
-    Pf3D7_03_v3 656860 656861
-    [...]
+>     Pf3D7_02_v3 376221 376222
+>     Pf3D7_02_v3 470012 470013
+>     Pf3D7_03_v3 656860 656861
+>     [...]
 
 
  
