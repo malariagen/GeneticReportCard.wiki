@@ -42,18 +42,15 @@ with the following parameter:
 
 The final VCF has to be placed in an output folder `<OUT_DIR>/<SUB>` where `<SUB>` is a string consisting of the first 4 letters of the sample name. For example, file `PA0001-C.alleles.tab` will be written to folder `<OUT_DIR>/PA00`. This simple file hashing scheme, which is particularly suited for the MalariaGEN naming scheme, prevents thousands of files accumulating in a single folder, which may cause indexing problems especially on Linux.
 
-The following script can be used as a template for creating the VCF file.
+The following script can be used as a task template for creating the VCF file.
 
->     samtools mpileup -I -R -C50 -d 1000 -f <REF_FASTA_FILE> -l <BED_FILE> -v -t AD,DP \
 >     BAMLIST_FILE=$1
 >     BED_FILE=$2
 >     SNPLIST_FILE=$3
 >     REF_FASTA_FILE=$4
 >     OUT_DIR=$5
 >     
->     JOB=$LSB_JOBINDEX
->     
->     IN=`sed "$JOB q;d" $BAMLIST_FILE`
+>     IN=`sed "$LSB_JOBINDEX q;d" $BAMLIST_FILE`
 >     read -a LINE <<< "$IN"
 >     SAMPLE=${LINE[0]}
 >     BAM_FILE=${LINE[1]}
