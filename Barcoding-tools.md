@@ -31,3 +31,11 @@ We produce one VCF file per sample using samtools, but then the file is reheader
 >     samtools mpileup -I -R -C50 -d 1000 -f <REF_FASTA_FILE> -l <BED_FILE> -v -t AD,DP \
 >                      -o <RAW_VCFFILE> <BAM_FILE>
 >     bcftools reheader -s <SAMPLE_NAMEFILE> -o <FINAL_VCFFILE> <RAW_VCFFILE>
+
+with the following parameter:
+* **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequence used for alignment.
+* **BED_FILE** 	The path to the BED file (see above).
+* **BAM_FILE** 	The path to the BAM file containing the sample alignment.
+* **RAW_VCFFILE** 	The path to the VCF file that will be output by mpileup.
+* **FINAL_VCFFILE** 	The path to the final, reheadered VCF file, e.g. `<SAMPLE_NAME>.vcf.gz`
+* **SAMPLE_NAMEFILE**	The path to a text file containing a single line with the sample name, e.g. "PA0007-C", used for reheadering
