@@ -50,40 +50,26 @@ The following script can be used as a template for creating the VCF file.
 >     SNPLIST_FILE=$3
 >     REF_FASTA_FILE=$4
 >     OUT_DIR=$5
->
->
->                      -o <RAW_VCFFILE> <BAM_FILE>
->     bcftools reheader -s <SAMPLE_NAMEFILE> -o <FINAL_VCFFILE> <RAW_VCFFILE>
-
-with the following parameter:
-
->    BAMLIST_FILE=$1
->    BED_FILE=$2
->    SNPLIST_FILE=$3
->    REF_FASTA_FILE=$4
->    OUT_DIR=$5
+>     
+>     JOB=$LSB_JOBINDEX
+>     
+>     IN=`sed "$JOB q;d" $BAMLIST_FILE`
+>     read -a LINE <<< "$IN"
+>     SAMPLE=${LINE[0]}
+>     BAM_FILE=${LINE[1]}
 >    
->    JOB=$LSB_JOBINDEX
+>     SUBDIR=$OUT_DIR/${SAMPLE:0:4}
+>     mkdir -p $SUBDIR
 >    
->    IN=`sed "$JOB q;d" $BAMLIST_FILE`
->    read -a LINE <<< "$IN"
->    SAMPLE=${LINE[0]}
->    BAM_FILE=${LINE[1]}
->    #CHR_MAP_NAME=${LINE[2]}
+>     RAW_VCFFILE=$SUBDIR/$SAMPLE.raw.vcf.gz
+>     FINAL_VCFFILE=$SUBDIR/$SAMPLE.vcf.gz
+>     SAMPLE_NAMEFILE=$SUBDIR/$SAMPLE.sampleList.txt
+>     echo $SAMPLE > $SAMPLE_NAMEFILE
 >    
->    SUBDIR=$OUT_DIR/${SAMPLE:0:4}
->    mkdir -p $SUBDIR
->    
->    RAW_VCFFILE=$SUBDIR/$SAMPLE.raw.vcf.gz
->    FINAL_VCFFILE=$SUBDIR/$SAMPLE.vcf.gz
->    SAMPLE_NAMEFILE=$SUBDIR/$SAMPLE.sampleList.txt
->    echo $SAMPLE > $SAMPLE_NAMEFILE
->    
->    echo Starting $SAMPLE on $BAM_FILE
->    /nfs/users/nfs_o/om1/samtools-1.3/samtools mpileup -I -R -C50 -d 1000 -f $REF_FASTA_FILE -l $BED_FILE -v -t AD,DP -o $RAW_VCFFILE $BAM_FILE
->    /nfs/users/nfs_o/om1/bcftools-1.3/bcftools reheader -s $SAMPLE_NAMEFILE -o $FINAL_VCFFILE $RAW_VCFFILE
->    rm $SAMPLE_NAMEFILE
->    rm $RAW_VCFFILE
+>     /nfs/users/nfs_o/om1/samtools-1.3/samtools mpileup -I -R -C50 -d 1000 -f $REF_FASTA_FILE -l $BED_FILE -v -t AD,DP -o $RAW_VCFFILE $BAM_FILE
+>     /nfs/users/nfs_o/om1/bcftools-1.3/bcftools reheader -s $SAMPLE_NAMEFILE -o $FINAL_VCFFILE $RAW_VCFFILE
+>     rm $SAMPLE_NAMEFILE
+>     rm $RAW_VCFFILE
 
 
 
