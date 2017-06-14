@@ -44,6 +44,12 @@ The final VCF has to be placed in an output folder `<OUT_DIR>/<SUB>` where `<SUB
 
 The following script can be used as a template for creating the VCF file.
 
+>     samtools mpileup -I -R -C50 -d 1000 -f <REF_FASTA_FILE> -l <BED_FILE> -v -t AD,DP \
+>                      -o <RAW_VCFFILE> <BAM_FILE>
+>     bcftools reheader -s <SAMPLE_NAMEFILE> -o <FINAL_VCFFILE> <RAW_VCFFILE>
+
+with the following parameter:
+
 >    BAMLIST_FILE=$1
 >    BED_FILE=$2
 >    SNPLIST_FILE=$3
