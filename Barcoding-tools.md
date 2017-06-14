@@ -39,3 +39,15 @@ with the following parameter:
 * **RAW_VCFFILE** 	The path to the VCF file that will be output by mpileup.
 * **FINAL_VCFFILE** 	The path to the final, reheadered VCF file, e.g. `<SAMPLE_NAME>.vcf.gz`
 * **SAMPLE_NAMEFILE**	The path to a text file containing a single line with the sample name, e.g. "PA0007-C", used for reheadering
+
+The final VCF has to be placed in an output folder <OUT_DIR>/<SUB> where <SUB> is a string consisting of the first 4 letters of the sample name. For example, file PA0001-C.alleles.tab will be written to folder <OUT_DIR>/PA00. This simple file hashing scheme, which is particularly suited for the MalariaGEN naming scheme, prevents thousands of files accumulating in a single folder, which may cause indexing problems especially on Linux.
+
+The following script can be used as a template for creating the VCF file.
+
+
+
+
+
+
+
+
