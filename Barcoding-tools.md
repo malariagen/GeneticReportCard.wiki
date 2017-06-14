@@ -94,12 +94,18 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **OUT_DIR**		The path to the folder where the output files will be written to.
 * **SNPLIST_FILE**	The path to the SNP file (see above)
 
+# Genotyping Tools Outputs
+The genotyping tools output tab-separated text files for each sample, placed in the same folder where the VCF file was found, i.e. `<OUT_DIR>/<SUB>`  where `<SUB>` is a string consisting of the first 4 letters of the sample name. For example, file `PA0001-C.genos.tab` will be written to folder `<OUT_DIR>/PA00`.
 
-
-
-
-
-
-
-
-
+* **`<SAMPLE_NAME>.genos.tab`** contains one line (record) for each barcoding SNP, with information on the genotype at that position in the present sample. Each record has the following fields:
+  * **Num**	A sequential record number (can be ignored)
+  * **Sample**	The identifier of the sample, e.g. “PA0001-C”
+  * **Chr**	The ID of the chromosome where the barcoding SNP is located
+  * **Pos**	The position within the chromosome where the barcoding SNP is located
+  * **Genotype** 	The genotype at this position: a nucleotide, or X for missing, or N for het
+  * **TopAllele** 	If the genotype is not missing, this is the most common allele found at this position in this sample
+  * **Call** 	The genotype call: 0=missing, 1=reference allele, 2=non-reference allele, 3=het
+  * **Nraf**	The frequency of the non-reference allele at this position in this sample
+  * **Ref**	The number of reads supporting the reference allele
+  * **Nref**	The number of reads supporting the non-reference allele
+  * **Counts**	A human-readable string showing all read counts for all alleles
