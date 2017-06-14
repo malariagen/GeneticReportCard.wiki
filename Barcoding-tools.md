@@ -144,3 +144,8 @@ The genotype aggregation tool outputs several tab-separated text files in output
   * **Sample**		The identifier of the sample, e.g. “PA0001-C”
   * One column per barcoding SNP, in the order they occur in the barcode, containing a human-readable string showing all read counts for all alleles found in the sample at that position
 
+* **`AllSamples.nrafs.tab`**	A table showing the proportion of non-reference reads found at each barcoding position. Each line (record) shows the data for a sample, with the following fields:
+  * **Num**		A sequential record number (can be ignored)
+  * **Sample**		The identifier of the sample, e.g. “PA0001-C”
+  * One column per barcoding SNP, in the order they occur in the barcode, containing the non-reference allele frequency. A dash ('-') indicates a missing call.
+
