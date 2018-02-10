@@ -1,6 +1,6 @@
 # Documentation for the _GeneticReportCard_ programs.
 
-* [GRC-docs](GRC programs documentation)
+* [GRC programs documentation](GRC-docs)
 
 
 # Introduction
