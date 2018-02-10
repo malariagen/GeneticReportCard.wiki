@@ -1,4 +1,4 @@
-# Tools and Documentation for the GenRe-Mekong _Genetic Report Cards_
+# GenRe-Mekong _Genetic Report Cards_ - tools and documentation 
 
 * [Genetic Report Cards programs documentation](GRC-docs)
     * [Genotyping tools](GRC-Genotyping-tools)
