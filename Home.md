@@ -1,5 +1,7 @@
 # Documentation for the _GeneticReportCard_ programs.
-* [GRC programs doc](_GeneticReportCard_ Programs Documentation)
+
+* [GRC-docs](GRC programs documentation)
+
 
 # Introduction
 This project contains a set of programs that are used to inspect BAM files and derive genotypes relevant to the Genetic Report Cards (GRC). The tools have been initially developed for the analysis of aligned _P. falciparum_ Illumina paired short reads files, but will be extended to other organisms in the future. Most of the organism-specific and locus-specific parameters are encoded in configuration files for flexibility.
