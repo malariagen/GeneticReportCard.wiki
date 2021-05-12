@@ -2,35 +2,34 @@
 Invoking the genotyping tool for a single sample:
 
      java -Xms512m -Xmx2000m 'org.cggh.bam.grc.GrcAnalysis$SingleSample' \
-         <CONFIG_FILE> <SAMPLE_NAME> <BAM_FILE> <CHR_MAP_NAME> \
-         <REF_FASTA_FILE> <CHR_MAP_FILE> <OUT_DIR>
+         <CONFIG_FILE> <BATCH_ID> <SAMPLE_ID> <BAM_FILE> <REF_FASTA_FILE> <OUT_DIR>
+
+D:\MalariaResearch\Analysis\e8-AmpSeqReview\20-Reads\Pf_Merged.fasta
+D:\MalariaResearch\Analysis\e8-AmpSeqReview\20-Reads\resultsTmp
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
 * **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC configuration file](#grc-configuration-file)”
-* **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
-* **BAM_FILE** 		The path of the BAM file for the sample
-* **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “[Chromosome Maps](Chromosome-Maps)”
-* **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequence used for alignment. 
-* **CHR_MAP_FILE** 	The path to a file specifying the chromosome name maps available. See section “[Chromosome Maps](Chromosome-Maps)”. 
-* **OUT_DIR**		The path to the folder where the output files will be written to.  
+* **BATCH_ID**		The identifier of the batch the sample belongs to; it is just a string (e.g. “34567” or "MY_BATCH") used to organize the output files
+* **SAMPLE_ID**		The identifier of the sample, e.g. “PA0001-C”
+* **BAM_FILE** 		The path of the BAM file containing the sample's read alignment
+* **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequences used for alignment. 
+* **OUT_DIR**		The path to the root folder where the output files will be written to.  
 
 # Multiple Samples Genotyping Tool
 Invoking the genotyping tool for multiple samples:
 
     java -Xms512m -Xmx2000m 'org.cggh.bam.grc.GrcAnalysis$MultiSample' \
-         <CONFIG_FILE> <SAMPLE_LIST_FILE> \
-         <REF_FASTA_FILE> <CHR_MAP_FILE> <OUT_DIR>
+         <CONFIG_FILE> <SAMPLE_LIST_FILE> <REF_FASTA_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
 * **CONFIG_FILE** This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC configuration file](#grc-configuration-file)”
 * **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed. Each record contains three fields:
-  * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
-  * **BAM_FILE** 		The path of the BAM file for the sample
-  * **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “[Chromosome Maps](Chromosome-Maps)”
+  * **BATCH_ID**	The identifier of the batch the sample belongs to; it is just a string (e.g. “34567” or "MY_BATCH") used to organize the output files
+  * **SAMPLE_ID**	The identifier of the sample, e.g. “PA0001-C”
+  * **BAM_FILE** 	The path of the BAM file containing the sample's read alignment
 
-* **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequence used for alignment. 
-* **CHR_MAP_FILE** 	The path to a file specifying the chromosome name maps available. See section “[Chromosome Maps](Chromosome-Maps)”. 
-* **OUT_DIR**		The path to the folder where the output files will be written to.  
+* **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequences used for alignment.
+* **OUT_DIR**		The path to the root folder where the output files will be written to.  
 
 # Genotyping Tools Outputs
 The genotyping tools output two tab-separated text files for each sample. These files are placed in an output folder `<OUT_DIR>/<SUB>`  where `<SUB>` is a string consisting of the first 4 letters of the sample name. For example, file `PA0001-C.alleles.tab` will be written to folder `<OUT_DIR>/PA00`. This simple file hashing scheme, which is particularly suited for the MalariaGEN naming scheme, prevents thousands of files accumulating in a single folder, which may cause indexing problems especially on Linux.
