@@ -32,10 +32,24 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **OUT_DIR**		The path to the root folder where the output files will be written to.  
 
 # Genotyping Tools Outputs
-The genotyping tools output two tab-separated text files for each sample. These files are placed in an output folder `<OUT_DIR>/<SUB>`  where `<SUB>` is a string consisting of the first 4 letters of the sample name. For example, file `PA0001-C.alleles.tab` will be written to folder `<OUT_DIR>/PA00`. This simple file hashing scheme, which is particularly suited for the MalariaGEN naming scheme, prevents thousands of files accumulating in a single folder, which may cause indexing problems especially on Linux.
+The genotyping tools output three tab-separated text files for each sample. These files are placed in an output folder `<OUT_DIR>/<BATCH_ID>`.
+
+* **`<SAMPLE_NAME>.calls.tab`** contains one line (record) for each target, showing the final call for that target. Each record has the following fields:
+  * **Num**	A sequential record number (can be ignored)
+  * **Batch**	The identifier of the sample's batch
+  * **Sample**	The identifier of the sample, e.g. “PA0001-C”
+  * **Locus**	The name of the target’s locus, as specified in the configuration file
+  * **Target** 	The name of the target, as specified in the configuration file
+  * **Call**	A code to show the type of call: WT=wild-type (homozygous call for reference amino acid); MU=Mutation (homozygous call for non-reference amino acid); HE=heterozygous (multiple amino acids produced); MI=missing (no call could be made due to insufficient coverage)
+  * **Amino**	The amino acid call
+  * **AminoNref**	The amino acid call in "nonref" format (i.e. using "." instead of the reference amino acid)
+  * **Nt**	The codon (nucleotide) call
+  * **NtNref**	The codon (nucleotide) call in "nonref" format (i.e. using "." instead of the reference codon)
+  * **Counts**	Number of supporting reads for each codon found in the alignment
 
 * **`<SAMPLE_NAME>.alleles.tab`** contains one line (record) for each allele genotyped at each target. If at a given target multiple alleles are observed, the file will contain multiple records for the target, one per allele. Each record has the following fields:
   * **Num**	A sequential record number (can be ignored)
+  * **Batch**	The identifier of the sample's batch
   * **Sample**	The identifier of the sample, e.g. “PA0001-C”
   * **Locus**	The name of the target’s locus, as specified in the configuration file
   * **Target** 	The name of the target, as specified in the configuration file
