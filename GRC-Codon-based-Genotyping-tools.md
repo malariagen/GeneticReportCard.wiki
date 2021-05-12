@@ -1,11 +1,10 @@
+These tools produce amino acid calls at specified targets, by inspecting read alignments in BAM files. The target may consist of one or more codons, as specified in the configuration file. One or more targets can be defined within each locus defined in the configuration. A locus is essentially a region from which read alignments are extracted for analysis, and targets are the codons within the locus that have to be genotyped. Each sample is analyzed individually, and then the results can be aggregated.
+
 # Single Sample Genotyping Tool
-Invoking the genotyping tool for a single sample:
+This is a tool for genotyping a single sample. Invoke as follows:
 
      java -Xms512m -Xmx2000m 'org.cggh.bam.grc.GrcAnalysis$SingleSample' \
          <CONFIG_FILE> <BATCH_ID> <SAMPLE_ID> <BAM_FILE> <REF_FASTA_FILE> <OUT_DIR>
-
-D:\MalariaResearch\Analysis\e8-AmpSeqReview\20-Reads\Pf_Merged.fasta
-D:\MalariaResearch\Analysis\e8-AmpSeqReview\20-Reads\resultsTmp
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
 * **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC configuration file](#grc-configuration-file)”
@@ -16,7 +15,7 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **OUT_DIR**		The path to the root folder where the output files will be written to.  
 
 # Multiple Samples Genotyping Tool
-Invoking the genotyping tool for multiple samples:
+This is a tool for genotyping multiple samples. Each sample is processed separately in a multithreaded job, and the results are then aggregated, producing the same outputs as the Genotype Aggregation Tool (see below). Invoke as follows:
 
     java -Xms512m -Xmx2000m 'org.cggh.bam.grc.GrcAnalysis$MultiSample' \
          <CONFIG_FILE> <SAMPLE_LIST_FILE> <REF_FASTA_FILE> <OUT_DIR>
@@ -71,24 +70,23 @@ The genotyping tools output three tab-separated text files for each sample. Thes
 
 
 # Genotype Aggregation Tool
-The **Genotype Aggregation Tool** uses the files produced by the Genotyping Tool and aggregates them, producing sampleset-wide outputs. The aggregation tool performs some statistics across the whole sample set, applying a filtering scheme similar to MinAlt: an allele is discarded if there is not a single sample in which the allele is homozygous, or in which it is supported by at least 10 reads. In addition, target alleles supported by singleton reads are disregarded.
 
-Invoking the result aggregation tool:
+This is a tool for genotyping multiple samples. Each sample is processed separately in a multithreaded job, and the results are then aggregated, producing the same outputs as the Genotype Aggregation Tool (see below). Invoke as follows:
+
+The **Genotype Aggregation Tool** uses the output results produced by the Single Sample Genotyping Tool and aggregates them, producing results for the whole sample set. The aggregation tool also performs some statistics across the whole sample set. Invoke as follows:
 
     java -Xms512m -Xmx2000m 'org.cggh.bam.grc.GrcAnalysis$MergeResults' \
-         <CONFIG_FILE> <SAMPLE_LIST_FILE> \
-         <REF_FASTA_FILE> <CHR_MAP_FILE> <OUT_DIR>
+         <CONFIG_FILE> <SAMPLE_LIST_FILE> <REF_FASTA_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
-* **REF_FASTA_FILE** 	
-* **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC configuration file](#grc-configuration-file)”
-* **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed (note, only the first column is used here) . Each record contains three fields:
-  * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
-  * **BAM_FILE** 		The path of the BAM file for the sample
-  * **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “[Chromosome Maps](Chromosome-Maps)”
-* **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequence used for alignment. 
-* **CHR_MAP_FILE** 	The path to a file specifying the chromosome name maps available. See section “[Chromosome Maps](Chromosome-Maps)”. 
-* **OUT_DIR**		The path to the folder where the output files will be written to.  
+* **CONFIG_FILE** This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC configuration file](#grc-configuration-file)”
+* **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed. Each record contains three fields:
+  * **BATCH_ID**	The identifier of the batch the sample belongs to; it is just a string (e.g. “34567” or "MY_BATCH") used to organize the output files
+  * **SAMPLE_ID**	The identifier of the sample, e.g. “PA0001-C”
+  * **BAM_FILE** 	The path of the BAM file containing the sample's read alignment
+
+* **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequences used for alignment.
+* **OUT_DIR**		The path to the root folder where the output files will be written to.  
 
 # Genotype Aggregation Tool Outputs
 The genotype aggregation tool outputs several tab-separated text files in output folder `<OUT_DIR>`:
