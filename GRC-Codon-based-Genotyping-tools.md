@@ -57,12 +57,18 @@ The genotyping tools output three tab-separated text files for each sample. Thes
   * **Amino**	Amino acid translation of allele
   * **Count**	Number of supporting reads for this allele
 
-* **`<SAMPLE_NAME>.locusCoverage.tab`** contains one line (record) for each locus, detailing the coverage (number of reads used in the analysis). Each record has the following fields:
+* **`<SAMPLE_NAME>.locusCoverage.tab`** contains one line (record) for each target, detailing the coverage (number of reads used in the analysis) for the target. Each record has the following fields:
   * **Num**	A sequential record number (can be ignored)
+  * **Batch**	The identifier of the sample's batch
   * **Sample**	The identifier of the sample, e.g. “PA0001-C”
   * **Locus**	The name of the target’s locus, as specified in the configuration file
+  * **Target**	The name of the target, as specified in the configuration file
   * **Aligned**	The number of reads that were aligned by anchor matching
-  * **Misaligned**	The number of reads where an anchor was matched, but a high number of point differences (currently >10) was found between the read sequence and the consensus sequence of the aligned reads. These reads are discarded from further analysis. A high proportion of misaligned reads may indicate the presence of indels or repeat polymorphisms at the locus
+  * **Misaligned**	The number of reads where an anchor was matched, but were discarded from further analysisbecause of a high number of mismatches (configurable with property grc.alignment.maxReadMismatches) between the read sequence and the consensus sequence of the aligned reads.
+  * **Covering**	The number of aligned reads that fully covered the target
+  * **Calls**	The number of covering reads for which a codon was called
+  * **LowQuality**	The number of covering reads that failed to produce a codon, usually because of poor base quality
+
 
 # Genotype Aggregation Tool
 The **Genotype Aggregation Tool** uses the files produced by the Genotyping Tool and aggregates them, producing sampleset-wide outputs. The aggregation tool performs some statistics across the whole sample set, applying a filtering scheme similar to MinAlt: an allele is discarded if there is not a single sample in which the allele is homozygous, or in which it is supported by at least 10 reads. In addition, target alleles supported by singleton reads are disregarded.
