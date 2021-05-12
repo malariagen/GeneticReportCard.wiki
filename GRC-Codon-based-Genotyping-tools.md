@@ -7,7 +7,7 @@ This is a tool for genotyping a single sample. Invoke as follows:
          <CONFIG_FILE> <BATCH_ID> <SAMPLE_ID> <BAM_FILE> <REF_FASTA_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
-* **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC Codon-based Genotyping Configuration File](#grc-configuration-file)”
+* **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC Codon-based Genotyping Configuration File]”
 * **BATCH_ID**		The identifier of the batch the sample belongs to; it is just a string (e.g. “34567” or "MY_BATCH") used to organize the output files
 * **SAMPLE_ID**		The identifier of the sample, e.g. “PA0001-C”
 * **BAM_FILE** 		The path of the BAM file containing the sample's read alignment
