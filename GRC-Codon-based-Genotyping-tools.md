@@ -93,42 +93,45 @@ The genotype aggregation tool outputs several tab-separated text files in output
 
 * **`AllCallsBySample.tab`**	This is the main output file, which summarizes the genotype calls for each sample. Each line (record) shows the genotypes for a sample, with the following fields:
   * **Num**		A sequential record number (can be ignored)
+  * **Batch**	The identifier of the sample's batch
   * **Sample**		The identifier of the sample, e.g. “PA0001-C”
-  * One column per target, containing the genotype. Each column has a header showing the target name, following by the 3D7 allele in square bracket. The value for each sample is the amino acid sequence of the allele; in heterozygous samples, a comma-separated list of all the alleles found is given.
+  * One column per target, containing the amino acid called. Each column has a header showing the target name, following by the 3D7 allele in square bracket (e.g. "crt_326[N]"). In heterozygous calls, a comma-separated list of all the alleles calledis given.
 
-* **`AllCallsNrefBySample.tab`**	Contains the same data as `AllCallsBySample.tab`, except that the reference allele is replaced by a dot (‘.’). As a result, this file is somewhat more informative at a glance if one wants to inspect the presence of non-reference alleles 
+* **`AllCallsNrefBySample.tab`**	Contains the same data as `AllCallsBySample.tab`, except that the reference amino acid is replaced by a dot (‘.’). As a result, this file is somewhat more informative at a glance if one wants to inspect the presence of non-reference alleles 
 
-* **`AlleleSampleCount.final.<LOCUS>_<TARGET>.tab`**	There is one of these files produced per target. It shows the counts of reads supporting each allele observed at this target, in each sample, with the following fields:
+* **`AlleleSampleCount.<LOCUS>_<TARGET>.tab`**	There is one of these files produced per target. It shows the counts of reads supporting each allele observed at this target, in each sample, with the following fields:
   * **Num**		A sequential record number (can be ignored)
+  * **Batch**	The identifier of the sample's batch
   * **Sample**		The identifier of the sample, e.g. “PA0001-C”
   * One column per allele observed at this target in the sample set, containing the number of reads supporting the allele’s presence in the sample. The column header is the nucleotide sequence of the allele, followed by the amino acid sequence in square brackets.
 
-* **`AlleleSampleCount.beforeMinAlt.<LOCUS>_<TARGET>.tab`**	This file is equivalent to the `AlleleSampleCount.final.<LOCUS>_<TARGET>.tab`  file, but shows the alleles before they were filtered. It may be useful if trying to track anomalies.
-
-* **`AlleleStats.final.<LOCUS>_<TARGET>.tab`**	There is one of these files produced per target. It shows some statistics for each of the observed alleles at this target in the sampleset. Each record represents an allele, with the following fields:
+* **`AlleleStats.<LOCUS>_<TARGET>.tab`**	There is one of these files produced per target. It shows some statistics for each of the observed alleles at this target in the sampleset. Each record represents an allele, with the following fields:
   * **Num**		A sequential record number (can be ignored) 
   * **Allele**		The allele, represented as the nucleotide sequence of the allele, followed by the amino acid sequence in square brackets.
   * **SampleCount**	The count of samples in which the allele was observed
   * **MaxReads**	The highest read count seen for this allele in any one sample
   * **MaxReadFraction**	The highest fraction of total reads seen for this allele in any one sample
 
-* **`AlleleStats.beforeMinAlt.<LOCUS>_<TARGET>.tab`**	This file is equivalent to the `AlleleStats.final.<LOCUS>_<TARGET>.tab`  file, but shows the statistics before the alleles were filtered. It may be useful if trying to track anomalies.
-
-* **`CallsBySample. final.<LOCUS>_<TARGET>.tab`**	There is one of these files produced per target. It shows details of how each sample was called- essentially, a more detailed form of `AllCallsBySample.tab`. Each record represents a sample, with the following fields:
+* **`CallsBySample.<LOCUS>_<TARGET>.tab`**	There is one of these files produced per target. It shows details of how each sample was called- essentially, a more detailed form of `AllCallsBySample.tab`. Each record represents a sample, with the following fields:
   * **Num**		A sequential record number (can be ignored)
+  * **Batch**	The identifier of the sample's batch
   * **Sample**		The identifier of the sample, e.g. “PA0001-C” 
   * **Call**		The sample call: WT (reference allele), MU (mutant allele), HE (heterozygous), MI (missing call)
   * **Alleles**		A comma-separated list of the amino acid alleles
-  * **AlleleReads**	A comma-separated list of the amino acid alleles; each allele is followed by a semicolon, and the count of reads supporting the allele
-  * **NtAlleles**	A comma-separated list of the nucleotide alleles
-  * **NtAlleleReads**	A comma-separated list of the nucleotide alleles; each allele is followed by a semicolon, and the count of reads supporting the allele
+  * **NtAlleles**	A comma-separated list of the codon/nucleotide alleles
+  * **AlleleReads**	A comma-separated list of the codon alleles, showing the amino acid and the the count of reads supporting the allele
 
 * **`LocusCoverage.<LOCUS>.tab`**	There is one of these files per locus. It shows counts of the reads that were used in the analysis of that locus. Each record represents a sample, with the following fields:
   * **Num**		A sequential record number (can be ignored)
+  * **Batch**	The identifier of the sample's batch
   * **Sample**		The identifier of the sample, e.g. “PA0001-C” 
-  * **Locus**		The name of the target’s locus, as specified in the configuration file
+  * **Locus**	The name of the target’s locus, as specified in the configuration file
+  * **Target**	The name of the target, as specified in the configuration file
   * **Aligned**		The number of reads that were aligned by anchor matching
   * **Misaligned**	The number of reads where an anchor was matched, but a high number of point differences (currently >10) was found between the read sequence and the consensus sequence of the aligned reads. 
+  * **Covering**	The number of aligned reads that fully covered the target
+  * **Calls**	The number of covering reads for which a codon was called
+  * **LowQuality**	The number of covering reads that failed to produce a codon, usually because of poor base quality
 
 # GRC Configuration File
 The configuration file for the GRC genotyping tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
