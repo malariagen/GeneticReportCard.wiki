@@ -94,7 +94,7 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **OUT_DIR**		The path to the folder where the output files will be written to.
 * **SNPLIST_FILE**	The path to the SNP file (see above)
 
-# Genotyping Tools Outputs
+# Barcoding Tools Outputs
 The genotyping tools output tab-separated text files for each sample, placed in the same folder where the VCF file was found, i.e. `<OUT_DIR>/<SUB>`  where `<SUB>` is a string consisting of the first 4 letters of the sample name. For example, file `PA0001-C.genos.tab` will be written to folder `<OUT_DIR>/PA00`.
 
 * **`<SAMPLE_NAME>.genos.tab`** contains one line (record) for each barcoding SNP, with information on the genotype at that position in the present sample. Each record has the following fields:
@@ -125,7 +125,7 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **SNPLIST_FILE**	The path to the SNP file (see above)
 
 
-# Genotype Aggregation Tool Outputs
+# Barcoding Aggregation Tool Outputs
 The genotype aggregation tool outputs several tab-separated text files in output folder `<OUT_DIR>`:
 
 * **`AllSamples.barcodes.tab`**	This is the main output file, which reports the barcodes and their stats for each sample. Each line (record) shows the barcode data for a sample, with the following fields:
