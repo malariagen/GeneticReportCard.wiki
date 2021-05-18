@@ -1,5 +1,4 @@
-# GenRe-Mekong _Genetic Report Cards_    
-Reads-based genotyping Tools Documentation 
+# GenRe-Mekong _Genetic Report Cards_ Reads-based genotyping Tools Documentation 
 
 * Genetic Report Cards programs documentation
     * [Introduction and Concepts](Introduction-to-the-Reads-based-Genotyping-tools)
