@@ -29,7 +29,7 @@ Unmapped reads, too, can be analyzed in tools using the alignment-based approach
 
 Genotyping **by read scan** works somewhat differently, in that the read alignment from the BAM file is not retained. Instead, reads from a _locus_ are extracted, and the selected and aligned by matching the locus anchor, without adjusting for indels and clipping. The targets from which the nucleotide sequences are read are then located relative to the anchor position. This approach may be preferable when analyzing reads that carry many differences with respect to the reference sequence, and may therefore not be easily aligned- for example, the speciation assays from mitochondrial DNA, in which reads from different species may present many mismatches against the Plasmodium falciparum reference, causing an aligner to introduce unexpected indels, or even discard the reads. In this scenario, the read scan approach can identify sequences associated to specific Plasmodium species.
 
-One advantage of the read scan-based approach is the ability to process reads that were discarded by the aligner and are therefore unmapped in the BAM file. These reads are found by matching the anchor.
+One advantage of the read scan-based approach is the ability to process reads that were discarded by the aligner and are therefore unmapped in the BAM file. These reads are found by matching the anchor.  
 **Note**: a feature of read scan-based task is that reads can be extracted from multiple genome regions, as long as they match the same anchor. This is advantageous in some special cases, e.g. in speciation assays that have different species reference sequences for the same region.
 
 ## Getting Started
