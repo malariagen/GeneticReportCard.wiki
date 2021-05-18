@@ -1,6 +1,6 @@
 # GenRe-Mekong _Genetic Report Cards_ - tools and documentation 
 
-* [Genetic Report Cards programs documentation](GRC-docs)
+* Genetic Report Cards programs documentation
     * [Introduction and Concepts](Introduction-to-the-Reads-based-Genotyping-tools)
     * [Setup and Installation](Genotyping-tools-setup)
     * [Codon-based Genotyping tools](GRC-Genotyping-tools)
