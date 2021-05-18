@@ -3,7 +3,7 @@
 
 * **GRC Reads-based Genotyping Tools Documentation**
     * [Introduction and Concepts](Introduction-to-the-Reads-based-Genotyping-tools)
-    * [Setup and Installation](Genotyping-tools-setup)
+    * [Setup and Installation](Reads-based-Genotyping-Tools-Setup)
     * [Codon-based Genotyping tools](GRC-Genotyping-tools)
     * [Sample Classification tools](Sample-Classification-tools)
     * [Heteroallelic genotyping tools](Heteroallelic-Genotyping-tools)
