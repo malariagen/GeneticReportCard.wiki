@@ -1,9 +1,9 @@
 These tools produce amino acid (or amino acid sequences) calls at specified targets, by inspecting read from BAM file alignments. The genotyping uses the [alignment approach](Introduction-to-the-Reads-based-Genotyping-tools#genotyping-approaches-alignment-vs-read-scan) and is able to process unmapped reads. The configuration file specifies one or more loci, each containing one or more target to be genotyped. A locus is essentially a region from which read alignments are extracted for analysis. Targets must consist of exactly one or more codons. Each sample is analyzed individually, and then the results can be aggregated.
 
-# Single Sample Genotyping Tool
+# Single-sample Codon-based Genotyping Tool
 This is a tool for genotyping a single sample. Invoke as follows:
 
-     java -Xms512m -Xmx2000m 'org.cggh.bam.grc.GrcAnalysis$SingleSample' \
+     java -Xms512m -Xmx2000m 'org.cggh.bam.codon.CodonAnalysis$SingleSample' \
          <CONFIG_FILE> <BATCH_ID> <SAMPLE_ID> <BAM_FILE> <REF_FASTA_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
@@ -14,10 +14,10 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequences used for alignment. 
 * **OUT_DIR**		The path to the root folder where the output files will be written to.  
 
-# Multiple Samples Genotyping Tool
+# Multi-samples Codon-based Genotyping Tool
 This is a tool for genotyping multiple samples. Each sample is processed separately in a multithreaded job, and the results are then aggregated, producing the same outputs as the Genotype Aggregation Tool (see below). Invoke as follows:
 
-    java -Xms512m -Xmx2000m 'org.cggh.bam.grc.GrcAnalysis$MultiSample' \
+    java -Xms512m -Xmx2000m 'org.cggh.bam.codon.Codon$MultiSample' \
          <CONFIG_FILE> <SAMPLE_LIST_FILE> <REF_FASTA_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
@@ -30,7 +30,7 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequences used for alignment.
 * **OUT_DIR**		The path to the root folder where the output files will be written to.  
 
-# Genotyping Tools Outputs
+# Codon-based Genotyping Tools Outputs
 The genotyping tools output three tab-separated text files for each sample. These files are placed in an output folder `<OUT_DIR>/<BATCH_ID>`.
 
 * **`<SAMPLE_NAME>.calls.tab`** contains one line (record) for each target, showing the final call for that target. Each record has the following fields:
@@ -69,13 +69,13 @@ The genotyping tools output three tab-separated text files for each sample. Thes
   * **LowQuality**	The number of covering reads that failed to produce a codon, usually because of poor base quality
 
 
-# Genotype Aggregation Tool
+# Codon-based Genotype Aggregation Tool
 
 This is a tool for genotyping multiple samples. Each sample is processed separately in a multithreaded job, and the results are then aggregated, producing the same outputs as the Genotype Aggregation Tool (see below). Invoke as follows:
 
 The **Genotype Aggregation Tool** uses the output results produced by the Single Sample Genotyping Tool and aggregates them, producing results for the whole sample set. The aggregation tool also performs some statistics across the whole sample set. Invoke as follows:
 
-    java -Xms512m -Xmx2000m 'org.cggh.bam.grc.GrcAnalysis$MergeResults' \
+    java -Xms512m -Xmx2000m 'org.cggh.bam.codon.CodonAnalysis$MergeResults' \
          <CONFIG_FILE> <SAMPLE_LIST_FILE> <REF_FASTA_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
@@ -88,7 +88,7 @@ Note that the qualified class name HAS to be between single quotes. The paramete
 * **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequences used for alignment.
 * **OUT_DIR**		The path to the root folder where the output files will be written to.  
 
-# Genotype Aggregation Tool Outputs
+# Codon-based Genotype Aggregation Tool Outputs
 The genotype aggregation tool outputs several tab-separated text files in output folder `<OUT_DIR>`:
 
 * **`AllCallsBySample.tab`**	This is the main output file, which summarizes the genotype calls for each sample. Each line (record) shows the genotypes for a sample, with the following fields:
@@ -133,7 +133,7 @@ The genotype aggregation tool outputs several tab-separated text files in output
   * **Calls**	The number of covering reads for which a codon was called
   * **LowQuality**	The number of covering reads that failed to produce a codon, usually because of poor base quality
 
-# GRC Codon-based Genotyping Configuration File
+# Codon-based Genotyping Configuration File
 The configuration file for the GRC genotyping tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
 
 * **`grc.genotype.minCallReadCount`**	(integer) The minimum number of total covering reads required to make a call for a target
