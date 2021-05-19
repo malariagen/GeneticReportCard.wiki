@@ -152,7 +152,7 @@ The configuration file for the GRC genotyping tools is a file in Java .propertie
 
 * **`codon.locus.<LOCUS_NAME>.targets`**	A comma-separated list of targets to be genotyped. Each target is specified in the format `<targetName>@<targetStartPos>-<targetEndPos>`. The target must contain exactly an integer number of codons (a multiple of 3) which will be translated to amino acids
 
-* **`grc.locus.<LOCUS_NAME>.anchors`**	A comma-separated list of the anchors (regex) that will be used to match the reads. Each anchor is specified in the format `<anchorStartPos>@<regex>` where `<regex>` is a regular expression that will be matched against the reads
+* **`codon.locus.<LOCUS_NAME>.anchors`**	A comma-separated list of the anchors (regex) that will be used to match the reads. Each anchor is specified in the format `<anchorStartPos>@<regex>` where `<regex>` is a regular expression that will be matched against the reads
 
 * **`codon.locus.<LOCUS_NAME>.analyzeUnmappedReads`**	If set to **'true'** the unmapped reads in the BAM will be searched for anchor sequences and remapped. Default (when property is missing) is **'false'**. This has a performance impact, so it should only be set to **'true'** at loci thought to be problematic for alignments.
 
