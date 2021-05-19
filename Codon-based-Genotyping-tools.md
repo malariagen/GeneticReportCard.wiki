@@ -136,43 +136,43 @@ The genotype aggregation tool outputs several tab-separated text files in output
 # Codon-based Genotyping Configuration File
 The configuration file for the GRC genotyping tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
 
-* **`grc.genotype.minCallReadCount`**	(integer) The minimum number of total covering reads required to make a call for a target
+* **`codon.genotype.minCallReadCount`**	(integer) The minimum number of total covering reads required to make a call for a target
 
-* **`grc.genotype.minAlleleReadCount`**	(integer) The minimum number of covering reads required to make a call for an allele at a target (e.g. in a het call)
+* **`codon.genotype.minAlleleReadCount`**	(integer) The minimum number of covering reads required to make a call for an allele at a target (e.g. in a het call)
 
-* **`grc.genotype.minAlleleReadProp`**	(integer) The minimum proportion of the total covering reads required to make a call for an allele at a target (e.g. in a het call)
+* **`codon.genotype.minAlleleReadProp`**	(integer) The minimum proportion of the total covering reads required to make a call for an allele at a target (e.g. in a het call)
 
-* **`grc.alignment.maxIndelSize`**	(integer) The maximum size of insertions or deletions that will be tolerated in alignment reads; reads with larger indels will be disregarded
+* **`codon.alignment.maxIndelSize`**	(integer) The maximum size of insertions or deletions that will be tolerated in alignment reads; reads with larger indels will be disregarded
 
-* **`grc.alignment.maxReadMismatches`**	(integer) The maximum number of mismatches between an alignment read and the alignment consensus; reads with a greater number of mismatches will be disregarded
+* **`codon.alignment.maxReadMismatches`**	(integer) The maximum number of mismatches between an alignment read and the alignment consensus; reads with a greater number of mismatches will be disregarded
 
-* **`grc.loci`**	A comma-separated list of locus names that will be used in the analysis
+* **`codon.loci`**	A comma-separated list of locus names that will be used in the analysis
 
-* **`grc.locus.<LOCUS_NAME>.region`**	The span of the locus, over which mapped reads will be analyzed, in the form `<chr>:<startPos>-<endPos>` (must be specified for each locus)
+* **`codon.locus.<LOCUS_NAME>.region`**	The span of the locus, over which mapped reads will be analyzed, in the form `<chr>:<startPos>-<endPos>` (must be specified for each locus)
 
-* **`grc.locus.<LOCUS_NAME>.targets`**	A comma-separated list of targets to be genotyped. Each target is specified in the format `<targetName>@<targetStartPos>-<targetEndPos>`. The target must contain exactly an integer number of codons (a multiple of 3) which will be translated to amino acids
+* **`codon.locus.<LOCUS_NAME>.targets`**	A comma-separated list of targets to be genotyped. Each target is specified in the format `<targetName>@<targetStartPos>-<targetEndPos>`. The target must contain exactly an integer number of codons (a multiple of 3) which will be translated to amino acids
 
 * **`grc.locus.<LOCUS_NAME>.anchors`**	A comma-separated list of the anchors (regex) that will be used to match the reads. Each anchor is specified in the format `<anchorStartPos>@<regex>` where `<regex>` is a regular expression that will be matched against the reads
 
-* **`grc.locus.<LOCUS_NAME>.analyzeUnmappedReads`**	If set to **'true'** the unmapped reads in the BAM will be searched for anchor sequences and remapped. Default (when property is missing) is **'false'**. This has a performance impact, so it should only be set to **'true'** at loci thought to be problematic for alignments.
+* **`codon.locus.<LOCUS_NAME>.analyzeUnmappedReads`**	If set to **'true'** the unmapped reads in the BAM will be searched for anchor sequences and remapped. Default (when property is missing) is **'false'**. This has a performance impact, so it should only be set to **'true'** at loci thought to be problematic for alignments.
 
 The following is an example of a configuration file that will genotype the core (72-76) haplotype of pfcrt, and the arps10-127 mutation. Note that the arps10 anchors will match alternative alleles at some positions (“`[CA]`” will match either C or A), and skip testing some position (“.” is a wildcard)
 
-    grc.genotype.minCallReadCount=10 
-    grc.genotype.minAlleleReadCount=5
-    grc.genotype.minAlleleReadProp=0.1
+    codon.genotype.minCallReadCount=10 
+    codon.genotype.minAlleleReadCount=5
+    codon.genotype.minAlleleReadProp=0.1
 
-    grc.alignment.maxIndelSize=6
-    grc.alignment.maxReadMismatches=10
+    codon.alignment.maxIndelSize=6
+    codon.alignment.maxReadMismatches=10
 
-    grc.loci=crt_core,arps10
+    codon.loci=crt_core,arps10
     # CRT
-    grc.locus.crt_core.region=Pf3D7_07_v3:403500-403800
-    grc.locus.crt_core.targets=crt_72-76@403612-403626
-    grc.locus.crt_core.anchors=403593@TATTATTTATTTAAGTGTA,403627@ATTTTTGCTAAAAGAAC
+    codon.locus.crt_core.region=Pf3D7_07_v3:403500-403800
+    codon.locus.crt_core.targets=crt_72-76@403612-403626
+    codon.locus.crt_core.anchors=403593@TATTATTTATTTAAGTGTA,403627@ATTTTTGCTAAAAGAAC
     # ARPS10
-    grc.locus.arps10.region=Pf3D7_14_v3:2480900-2481200
-    grc.locus.arps10.targets=arps10_127@2481070-2481072
-    grc.locus.arps10.anchors=2481045@ATTTAC[CA]TTTTTGCGATCTCCCCAT...[GC],2481079@GACAGT[AC]G[AG]GA[GA]CAATTCGAAATAAAAC 
-    grc.locus.arps10.analyzeUnmappedReads=false
+    codon.locus.arps10.region=Pf3D7_14_v3:2480900-2481200
+    codon.locus.arps10.targets=arps10_127@2481070-2481072
+    codon.locus.arps10.anchors=2481045@ATTTAC[CA]TTTTTGCGATCTCCCCAT...[GC],2481079@GACAGT[AC]G[AG]GA[GA]CAATTCGAAATAAAAC 
+    codon.locus.arps10.analyzeUnmappedReads=false
 
