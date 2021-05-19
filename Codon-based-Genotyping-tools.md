@@ -7,7 +7,7 @@ This is a tool for genotyping a single sample. Invoke as follows:
          <CONFIG_FILE> <BATCH_ID> <SAMPLE_ID> <BAM_FILE> <REF_FASTA_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
-* **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC Codon-based Genotyping Configuration File](#grc-configuration-file)”
+* **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[Codon-based Genotyping Configuration File](#codon-based-genotyping-configuration-file)”
 * **BATCH_ID**		The identifier of the batch the sample belongs to; it is just a string (e.g. “34567” or "MY_BATCH") used to organize the output files
 * **SAMPLE_ID**		The identifier of the sample, e.g. “PA0001-C”
 * **BAM_FILE** 		The path of the BAM file containing the sample's read alignment
@@ -21,7 +21,7 @@ This is a tool for genotyping multiple samples. Each sample is processed separat
          <CONFIG_FILE> <SAMPLE_LIST_FILE> <REF_FASTA_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
-* **CONFIG_FILE** This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC Codon-based Genotyping Configuration File](#grc-configuration-file)”
+* **CONFIG_FILE** This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[Codon-based Genotyping Configuration File](#codon-based-genotyping-configuration-file)”
 * **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed. Each record contains three fields:
   * **BATCH_ID**	The identifier of the batch the sample belongs to; it is just a string (e.g. “34567” or "MY_BATCH") used to organize the output files
   * **SAMPLE_ID**	The identifier of the sample, e.g. “PA0001-C”
@@ -79,7 +79,7 @@ The **Genotype Aggregation Tool** uses the output results produced by the Single
          <CONFIG_FILE> <SAMPLE_LIST_FILE> <REF_FASTA_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
-* **CONFIG_FILE** This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[GRC Codon-based Genotyping Configuration File](#grc-configuration-file)”
+* **CONFIG_FILE** This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[Codon-based Genotyping Configuration File](#codon-based-genotyping-configuration-file)”
 * **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed. Each record contains three fields:
   * **BATCH_ID**	The identifier of the batch the sample belongs to; it is just a string (e.g. “34567” or "MY_BATCH") used to organize the output files
   * **SAMPLE_ID**	The identifier of the sample, e.g. “PA0001-C”
