@@ -97,17 +97,22 @@ The Sample Classification Aggregation tool outputs several tab-separated text fi
 
 # Sample Class configuration file
 
-The configuration file for the Sample Classification tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
+The configuration file for the Sample Classification tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified:
+
+* **`sampleClass.genotype.minCallReadCount`**	(integer) The minimum number of total covering reads required to make a call for a target
+
+* **`sampleClass.genotype.minAlleleReadCount`**	(integer) The minimum number of covering reads required to make a call for an allele at a target (e.g. in a het call)
+
+* **`sampleClass.genotype.minAlleleReadProp`**	(integer) The minimum proportion of the total covering reads required to make a call for an allele at a target (e.g. in a het call)
 
 * **`sampleClass.classes`**	A comma-separated list of class names (e.g. species) that will be used in the analysis
 
 * **`sampleClass.loci`**	A comma-separated list of locus names that will be used in the analysis
 
-* **`sampleClass.remapAllReads`**	If set to **'true'** all BAM-mapped reads will be remapped using the anchors (see below) instead of using the BAM-assigned position. Default (when property is missing) is **'false'**.
-
-* **`sampleClass.locus.<LOCUS_NAME>.region`**	The span of the locus, over which mapped reads will be analyzed, in the form `<chr>:<startPos>-<endPos>` (must be specified for each locus)
+* **`sampleClass.locus.<LOCUS_NAME>.region`**	The span of the alignment from which mapped reads will be extracted. In sample classification, we can extract reads from more than one region, even on different chromosomes (e.g. if there are alternative alignments for different species). Each region is encoded in the form `<chr>:<startPos>-<endPos>`; multiple regions are separated by commas.
 
 * **`sampleClass.locus.<LOCUS_NAME>.analyzeUnmappedReads`**	If set to **'true'** the unmapped reads in the BAM will be searched for anchor sequences and remapped. Default (when property is missing) is **'false'**. This has a performance impact, so it should only be set to **'true'** at loci thought to be problematic for alignments.
+
 * **`sampleClass.locus.<LOCUS_NAME>.anchors`**	A comma-separated list of the anchors (regex) that will be used to match the reads. Each anchor is specified in the format `<anchorStartPos>@<regex>`
 
 * **`sampleClass.locus.<LOCUS_NAME>.targets`**	A comma-separated list of the targets where genotyped alleles will be matched to the alleles of the classes. Each target is specified in the format `<targetName>@<spans>`, where `<spans>` is a sequence of one or more nucleotide position intervals which are concatenated to form the target allele; they are specified as `<span1StartPos>-<span1EndPos>&<span2StartPos>-<span2EndPos>&...`
