@@ -1,5 +1,8 @@
 # Single Sample Classification Tool
-This is a tool for classifying a single sample. Invoke as follows:
+This is a tool for classifying a single sample. 
+
+
+These tools classify samples in different overlapping categories by inspecting read from BAM file alignments at specified targets. The task uses the read scan approach and is able to process unmapped reads. The configuration file specifies one or more loci, each containing one or more target to be genotyped. A locus essentially consists of one or more regions from which read alignments are extracted for analysis. Targets are nucleotide sequences of any length, and may be concatenated (i.e. multiple nucleotide sites need not be contiguous, they can be strung together). Each sample is analyzed individually, and then the results can be aggregated. Invoke as follows:
 
      java -Xms512m -Xmx2000m 'org.cggh.bam.sampleClass.SampleClassAnalysis$SingleSample' \
          <CONFIG_FILE> <BATCH_ID> <SAMPLE_ID> <BAM_FILE> <REF_FASTA_FILE> <OUT_DIR>
