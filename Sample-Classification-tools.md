@@ -1,35 +1,30 @@
 # Single Sample Classification Tool
-Invoking the Sample Classification tool for a single sample:
+This is a tool for classifying a single sample. Invoke as follows:
 
      java -Xms512m -Xmx2000m 'org.cggh.bam.sampleClass.SampleClassAnalysis$SingleSample' \
-         <CONFIG_FILE> <SAMPLE_NAME> <BAM_FILE> <CHR_MAP_NAME> \
-         <REF_FASTA_FILE> <CHR_MAP_FILE> <OUT_DIR>
+         <CONFIG_FILE> <BATCH_ID> <SAMPLE_ID> <BAM_FILE> <REF_FASTA_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
 * **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[Sample Class configuration file](#sample-class-configuration-file)”
+* **BATCH_ID**          The identifier of the batch the sample belongs to; it is just a string (e.g. “34567” or "MY_BATCH") used to organize the output files
 * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
 * **BAM_FILE** 		The path of the BAM file for the sample
-* **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “[Chromosome Maps](Chromosome-Maps)”
 * **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequence used for alignment. 
-* **CHR_MAP_FILE** 	The path to a file specifying the chromosome name maps available. See section “[Chromosome Maps](Chromosome-Maps)”. 
 * **OUT_DIR**		The path to the folder where the output files will be written to.  
 
-# Multiple Sample Classification Tool
-Invoking the Sample Classification tool for multiple samples:
+# Multi-sample Classification Tool
+This is a tool for classifying multiple samples. Each sample is processed separately in a multithreaded job, and the results are then aggregated, producing the same outputs as the Genotype Aggregation Tool (see below). Invoke as follows:
 
     java -Xms512m -Xmx2000m 'org.cggh.bam.sampleClass.SampleClassAnalysis$MultiSample' \
-         <CONFIG_FILE> <SAMPLE_LIST_FILE> \
-         <REF_FASTA_FILE> <CHR_MAP_FILE> <OUT_DIR>
+         <CONFIG_FILE> <SAMPLE_LIST_FILE> <REF_FASTA_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
 * **CONFIG_FILE** This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[Sample Class configuration file](#sample-class-configuration-file)”
 * **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed. Each record contains three fields:
-  * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
-  * **BAM_FILE** 		The path of the BAM file for the sample
-  * **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “[Chromosome Maps](Chromosome-Maps)”
-
+  * **BATCH_ID**	The identifier of the batch the sample belongs to; it is just a string (e.g. “34567” or "MY_BATCH") used to organize the output files
+  * **SAMPLE_ID**	The identifier of the sample, e.g. “PA0001-C”
+  * **BAM_FILE** 	The path of the BAM file for the sample
 * **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequence used for alignment. 
-* **CHR_MAP_FILE** 	The path to a file specifying the chromosome name maps available. See section “[Chromosome Maps](Chromosome-Maps)”. 
 * **OUT_DIR**		The path to the folder where the output files will be written to.  
 
 # Sample Classification Tools Outputs
@@ -61,18 +56,15 @@ The **Sample Classification Aggregation Tool** uses the files produced by the Sa
 Invoking the Sample Classification Aggregation tool:
 
     java -Xms512m -Xmx2000m 'org.cggh.bam.sampleClass.SampleClassAnalysis$MergeResults' \
-         <CONFIG_FILE> <SAMPLE_LIST_FILE> \
-         <REF_FASTA_FILE> <CHR_MAP_FILE> <OUT_DIR>
+         <CONFIG_FILE> <SAMPLE_LIST_FILE> <REF_FASTA_FILE> <OUT_DIR>
 
 Note that the qualified class name HAS to be between single quotes. The parameters are as follows:
-* **REF_FASTA_FILE** 	
 * **CONFIG_FILE**	This is a configuration file, defining loci and targets, in Java .properties format. The format is specified in section “[Sample Class configuration file](#sample-class-configuration-file)”
 * **SAMPLE_LIST_FILE**	The path of tab-separated text file, with one line (record) per sample to be processed (note, only the first column is used here) . Each record contains three fields:
-  * **SAMPLE_NAME**	The identifier of the sample, e.g. “PA0001-C”
-  * **BAM_FILE** 		The path of the BAM file for the sample
-  * **CHR_MAP_NAME**	The name of the chromosome name map to be used for this sample (e.g. “default”). See section “[Chromosome Maps](Chromosome-Maps)”
+  * **BATCH_ID**	The identifier of the batch the sample belongs to; it is just a string (e.g. “34567” or "MY_BATCH") used to organize the output files
+  * **SAMPLE_ID**	The identifier of the sample, e.g. “PA0001-C”
+  * **BAM_FILE** 	The path of the BAM file for the sample
 * **REF_FASTA_FILE** 	The path to a FASTA file containing the reference sequence used for alignment. 
-* **CHR_MAP_FILE** 	The path to a file specifying the chromosome name maps available. See section “[Chromosome Maps](Chromosome-Maps)”. 
 * **OUT_DIR**		The path to the folder where the output files will be written to.  
 
 # Sample Classification Aggregation Tool Outputs
