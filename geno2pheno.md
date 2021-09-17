@@ -12,6 +12,9 @@
 * [Atovaquone](Atovaquone)
 * [Proguanil](Proguanil)
 
+## Combinations
+* [Dihydroartemisinin-piperaquine (DHA_PPQ)](DHA_PPQ)
+
 ## Genes
 * [_pfdhfr_ (PF3D7_0417200)](gene-pfdhfr)
 
