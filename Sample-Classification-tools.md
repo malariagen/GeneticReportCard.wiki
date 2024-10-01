@@ -102,11 +102,13 @@ The Sample Classification Aggregation tool outputs several tab-separated text fi
 
 The configuration file for the Sample Classification tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified:
 
-* **`sampleClass.genotype.minCallReadCount`**	(integer) The minimum number of total covering reads required to make a call for a target
+* **`sampleClass.genotype.minCallReadCount`**	(integer, default=5) The minimum number of total covering reads required to make a call for a target
 
-* **`sampleClass.genotype.minAlleleReadCount`**	(integer) The minimum number of covering reads required to make a call for an allele at a target (e.g. in a het call)
+* **`sampleClass.genotype.minAlleleReadCount`**	(integer, default=2) The minimum number of covering reads required to make a call for an allele at a target (e.g. in a het call)
 
-* **`sampleClass.genotype.minAlleleReadProp`**	(integer) The minimum proportion of the total covering reads required to make a call for an allele at a target (e.g. in a het call)
+* **`sampleClass.genotype.minAlleleReadProp`**	(double, default=0.10) The minimum proportion of the total covering reads required to make a call for an allele at a target (e.g. in a het call)
+
+* **`sampleClass.genotype.minBaseQScore`**	(integer, default=10) The minimum base quality score that must be present at each target position for a given read to be used to call the target's allele
 
 * **`sampleClass.classes`**	A comma-separated list of class names (e.g. species) that will be used in the analysis
 
