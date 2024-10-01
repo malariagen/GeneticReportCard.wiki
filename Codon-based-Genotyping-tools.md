@@ -136,11 +136,13 @@ The genotype aggregation tool outputs several tab-separated text files in output
 # Codon-based Genotyping Configuration File
 The configuration file for the GRC genotyping tools is a file in Java .properties format (a text-based file of name/value pairs). The following properties are specified: 
 
-* **`codon.genotype.minCallReadCount`**	(integer) The minimum number of total covering reads required to make a call for a target
+* **`codon.genotype.minCallReadCount`**	(integer, default=5) The minimum number of total covering reads required to make a call for a target
 
-* **`codon.genotype.minAlleleReadCount`**	(integer) The minimum number of covering reads required to make a call for an allele at a target (e.g. in a het call)
+* **`codon.genotype.minAlleleReadCount`**	(integer, default=2) The minimum number of covering reads required to make a call for an allele at a target (e.g. in a het call)
 
-* **`codon.genotype.minAlleleReadProp`**	(integer) The minimum proportion of the total covering reads required to make a call for an allele at a target (e.g. in a het call)
+* **`codon.genotype.minAlleleReadProp`**	(double, default=0.10) The minimum proportion of the total covering reads required to make a call for an allele at a target (e.g. in a het call)
+
+* **`codon.genotype.minBaseQScore`**	(integer, default=10) The minimum base quality score that must be present at each target position for a given read to be used to call the target's allele
 
 * **`codon.alignment.maxIndelSize`**	(integer) The maximum size of insertions or deletions that will be tolerated in alignment reads; reads with larger indels will be disregarded
 
